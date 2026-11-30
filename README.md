@@ -1,25 +1,60 @@
 # JobTrack AI
 
-A smart job application tracker and career management platform. Organize applications, track progress on a Kanban board, manage resumes, analyze job descriptions for missing skills, prepare for interviews, and monitor job-search performance — all from one dashboard.
+A full-stack job application tracker and career management platform. Track every application on a Kanban board, manage companies, interviews and reminders, compare your resume with job descriptions, find skill gaps, practise interview questions and see how your job search is going — all from one dashboard.
 
-> **Status:** In development — Phase 11 (admin dashboard and security testing) complete.
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB)
+![Express](https://img.shields.io/badge/Express_5-000000?logo=express&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?logo=tailwindcss&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+
+**Live demo:** _added after deployment_ · **Version:** 1.0.0 · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+
+> Payments run in **Razorpay Test Mode** — no real money is ever charged. Use UPI `success@razorpay` or card `4100 2800 0000 1007` to try the Pro upgrade.
+
+## Screenshots
+
+| Dashboard | Kanban board |
+| --- | --- |
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Kanban board](docs/screenshots/kanban.png) |
+| **Job match analyzer** | **Analytics** |
+| ![Job match analyzer](docs/screenshots/job-match.png) | ![Analytics](docs/screenshots/analytics.png) |
+| **Subscription (test mode)** | **Admin overview** |
+| ![Subscription](docs/screenshots/subscription.png) | ![Admin overview](docs/screenshots/admin.png) |
 
 ## Features
 
-Planned for v1.0.0:
+- **Authentication** — register, login, logout, password reset and protected routes with Supabase Auth
+- **Dashboard** — application stats, response and interview rates, monthly activity, upcoming interviews, weekly goal
+- **Applications** — create, edit and delete with search, filters, sorting, pagination, notes, salary range and job link
+- **Kanban board** — drag and drop across Wishlist → Applied → Assessment → Interview → Offer → Rejected, saved in one transaction
+- **Companies, interviews, calendar and reminders** — contacts and notes, interview rounds with prep notes and feedback, a monthly calendar, follow-up reminders
+- **Resume manager** — PDF upload to private storage, in-browser text extraction, default resume, resumes linked to applications
+- **Job match analyzer** — rule-based match score with matching, missing and preferred skills *(approximate, not an AI prediction)*
+- **Skill gap analyzer** — learning priorities from all your saved job descriptions, with skill level and progress tracking
+- **Interview preparation** — 61 questions across 10 categories, recommendations per job, practice status and notes
+- **Career analytics** — trends, response rate, funnel, sources, interviews by company and in-demand skills
+- **Subscriptions** — Free and Pro plans with limits enforced by the API, Razorpay **test mode** checkout, server-side signature verification, cancel or downgrade, payment history
+- **Admin dashboard** — role-based access, user management (roles, plans), user / application / subscription statistics and a system overview
+- **Security** — Row Level Security on every table, server-side authorization, strict input validation, rate limiting and an automated security test suite
 
-- **Authentication** — register, login, logout, password reset, protected routes (Supabase Auth)
-- **Dashboard** — application stats, response & interview conversion rates, activity chart, weekly goal
-- **Application management** — CRUD, search, filters, sorting, notes, salary range, job URL
-- **Kanban board** — drag-and-drop across Wishlist → Applied → Assessment → Interview → Offer → Rejected
-- **Companies, interviews, calendar & reminders**
-- **Resume manager** — PDF upload, text extraction, assign resumes to applications
-- **Job match analyzer** — rule-based match score, matching / missing skills *(approximate, not an AI prediction)*
-- **Skill gap analyzer** — learning priorities and progress tracking
-- **Interview preparation** — categorized question bank with practice tracking
-- **Career analytics** — charts for status, sources, success rate, in-demand skills
-- **Subscriptions** — Free / Pro plan UI with **Razorpay Test Mode only** (no real payments)
-- **Admin dashboard** — role-based access, user management, user / application / subscription statistics, system overview
+## Architecture
+
+```mermaid
+flowchart LR
+  Browser["React SPA<br/>(Vercel)"] -- "Supabase Auth<br/>(login, session)" --> Auth[(Supabase Auth)]
+  Browser -- "PDF upload<br/>(own folder only)" --> Storage[(Supabase Storage)]
+  Browser -- "REST + Bearer token" --> API["Express API<br/>(Vercel Functions)"]
+  API -- "user's token → RLS applies" --> DB[(Supabase Postgres)]
+  API -- "secret key: billing,<br/>admin reports" --> DB
+  API -- "test orders" --> Razorpay[Razorpay Test Mode]
+  Browser -- "checkout widget" --> Razorpay
+```
+
+- The browser holds only the Supabase **publishable** key. Every API request carries the user's access token, and the API queries Postgres **as that user**, so Row Level Security applies even if a route forgot a filter.
+- The Supabase **secret** key stays on the server and is used only for writes users must not make themselves (subscriptions, payments, roles) and for admin reports, after the API has checked who is asking.
 
 ## Tech stack
 
@@ -41,18 +76,17 @@ jobtrack-ai/
 │   ├── public/
 │   └── src/
 │       ├── components/
-│       │   ├── auth/       # ProtectedRoute, GuestRoute
-│       │   ├── ui/         # Design system: Button, Card, Badge, TextField, Alert, ...
+│       │   ├── auth/       # ProtectedRoute, GuestRoute, AdminRoute
+│       │   ├── ui/         # Design system: Button, Card, Badge, Modal, TextField, Alert, ...
 │       │   ├── layout/     # Sidebar, Topbar, Logo, PageHeader
-│       │   └── dashboard/  # Dashboard widgets (stats, charts, lists)
+│       │   └── .../        # Feature components (applications, kanban, analytics, billing, ...)
 │       ├── config/         # Navigation (single source for sidebar + routes)
-│       ├── context/        # AuthProvider (session + profile)
-│       ├── data/           # Temporary sample data (replaced in Phase 4)
+│       ├── context/        # Auth, plan and toast providers
 │       ├── hooks/          # Reusable React hooks
 │       ├── layouts/        # AppLayout, AuthLayout
-│       ├── lib/            # Supabase client, helpers: dates, metrics, validation
-│       ├── pages/          # Route-level pages
-│       ├── services/       # API client (fetch wrapper)
+│       ├── lib/            # Supabase client, Razorpay loader, chart theme, formatting helpers
+│       ├── pages/          # Route-level pages (admin pages in pages/admin)
+│       ├── services/       # API calls (typed fetch wrapper)
 │       ├── types/          # Shared TypeScript types
 │       ├── router.tsx      # React Router route table
 │       ├── App.tsx
@@ -62,8 +96,11 @@ jobtrack-ai/
 │   └── src/
 │       ├── config/         # Environment variables
 │       ├── controllers/    # Request handlers
-│       ├── lib/            # Supabase client factory
-│       ├── middleware/     # requireAuth, validateBody, 404 + error handling
+│       ├── constants/      # Statuses, plans and limits
+│       ├── lib/            # Supabase clients, skill matching, analytics, billing helpers
+│       ├── middleware/     # requireAuth, requireAdmin, rateLimit, validateBody, errors
+│       ├── services/       # Database and business logic
+│       ├── tests/          # API security and input validation tests
 │       ├── routes/         # Route definitions
 │       ├── types/          # Response types, Express request typing
 │       ├── utils/
@@ -72,6 +109,7 @@ jobtrack-ai/
 │       └── server.ts       # Starts the HTTP server
 ├── supabase/migrations/    # SQL schema, RLS policies, triggers
 ├── supabase/tests/         # Read-only SQL security checks
+├── docs/screenshots/       # README screenshots
 ├── .github/                # Pull request template
 └── package.json            # npm workspaces + root scripts
 ```
@@ -225,13 +263,44 @@ See [SECURITY.md](SECURITY.md) for the full model and how to test it. In short:
 See [`client/.env.example`](client/.env.example) and [`server/.env.example`](server/.env.example).
 Real `.env` files are git-ignored and must never be committed. Only `VITE_`-prefixed variables reach the browser, so secrets (Supabase secret key, Razorpay secret) live only in `server/.env`.
 
-## Screenshots
-
-_Coming soon._
-
 ## Deployment
 
-_Documented in Phase 12_ (Vercel for the frontend and API, Supabase for the database).
+The app is deployed as **two Vercel projects from the same repository** (both free on the Hobby plan), plus the Supabase project.
+
+| Vercel project | Root Directory | Framework | Environment variables |
+| --- | --- | --- | --- |
+| API (e.g. `jobtrack-ai-api`) | `server` | Express (auto-detected) | `NODE_ENV=production`, `CLIENT_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` |
+| Frontend (e.g. `jobtrack-ai`) | `client` | Vite | `VITE_API_URL`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` |
+
+1. Sign in to [vercel.com](https://vercel.com) with GitHub → **Add New → Project** → import this repository.
+2. Create the **API** project: Root Directory `server`, add its variables (`CLIENT_URL` = the frontend URL), deploy. Check `https://<api-domain>/api/health`.
+3. Create the **frontend** project: Root Directory `client`, set `VITE_API_URL` to the API URL (no trailing slash), deploy.
+4. In Supabase → **Authentication → URL Configuration**, set **Site URL** to the frontend URL and add `https://<frontend-domain>/**` to **Redirect URLs** (password reset and email confirmation links).
+5. Pushing to `main` redeploys both projects to production; other branches get preview deployments.
+
+Notes:
+
+- `client/vercel.json` sends every route to `index.html` (client-side routing) and adds security headers; hashed assets are cached for a year.
+- Vercel runs the Express app as a serverless function. Requests are limited to 4.5 MB (the API allows 1 MB), and the in-memory rate limiter counts per function instance.
+- `VITE_` variables are baked in at build time — redeploy the frontend after changing them. Change server variables → redeploy the API.
+- Supabase free projects pause after a week without activity; resume them from the dashboard.
+
+## Testing
+
+```bash
+npm test -w server   # 84 unit + security tests
+npm run lint         # ESLint (client)
+npm run build        # type-check and build the client
+```
+
+Server tests cover the job match and skill gap engine, analytics, interview recommendations, plan resolution, payment signatures, every protected endpoint's authentication, admin authorization, CORS, headers, rate limiting and input validation. See [SECURITY.md](SECURITY.md) for the database checks and the manual two-account test.
+
+## Limitations
+
+- Job match and skill gap scores are **rule-based** keyword matching against a 123-skill catalog, not AI predictions.
+- Payments use **Razorpay Test Mode** only; Pro is simulated for 30 days with no recurring billing.
+- The rate limiter is in memory, so each serverless instance has its own counter.
+- Supabase's built-in email sends only to project team members (about 2 per hour); a custom SMTP provider is needed for real users.
 
 ## Git workflow
 
@@ -243,3 +312,7 @@ _Documented in Phase 12_ (Vercel for the frontend and API, Supabase for the data
 ## License
 
 [MIT](LICENSE)
+
+## Author
+
+Built by **Poojitha Bojanapu** — [GitHub](https://github.com/Poojitha1203)
