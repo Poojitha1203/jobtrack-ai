@@ -10,19 +10,13 @@ A full-stack job application tracker and career management platform. Track every
 ![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 
-**Live demo:** _added after deployment_ · **Version:** 1.0.0 · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+**Live demo:** [jobtrack-ai-poojitha.vercel.app](https://jobtrack-ai-poojitha.vercel.app) · **API:** [health check](https://jobtrack-ai-api.vercel.app/api/health) · **Version:** 1.0.0 · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
 > Payments run in **Razorpay Test Mode** — no real money is ever charged. Use UPI `success@razorpay` or card `4100 2800 0000 1007` to try the Pro upgrade.
 
 ## Screenshots
 
-| Dashboard | Kanban board |
-| --- | --- |
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Kanban board](docs/screenshots/kanban.png) |
-| **Job match analyzer** | **Analytics** |
-| ![Job match analyzer](docs/screenshots/job-match.png) | ![Analytics](docs/screenshots/analytics.png) |
-| **Subscription (test mode)** | **Admin overview** |
-| ![Subscription](docs/screenshots/subscription.png) | ![Admin overview](docs/screenshots/admin.png) |
+Try the [live demo](https://jobtrack-ai-poojitha.vercel.app) — screenshots will be added to `docs/screenshots/`.
 
 ## Features
 
@@ -109,7 +103,7 @@ jobtrack-ai/
 │       └── server.ts       # Starts the HTTP server
 ├── supabase/migrations/    # SQL schema, RLS policies, triggers
 ├── supabase/tests/         # Read-only SQL security checks
-├── docs/screenshots/       # README screenshots
+├── docs/                   # Portfolio kit
 ├── .github/                # Pull request template
 └── package.json            # npm workspaces + root scripts
 ```
@@ -269,8 +263,8 @@ The app is deployed as **two Vercel projects from the same repository** (both fr
 
 | Vercel project | Root Directory | Framework | Environment variables |
 | --- | --- | --- | --- |
-| API (e.g. `jobtrack-ai-api`) | `server` | Express (auto-detected) | `NODE_ENV=production`, `CLIENT_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` |
-| Frontend (e.g. `jobtrack-ai`) | `client` | Vite | `VITE_API_URL`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` |
+| API — [`jobtrack-ai-api`](https://jobtrack-ai-api.vercel.app/api/health) | `server` | Express (auto-detected) | `NODE_ENV=production`, `CLIENT_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` |
+| Frontend — [`jobtrack-ai-poojitha`](https://jobtrack-ai-poojitha.vercel.app) | `client` | Vite | `VITE_API_URL`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` |
 
 1. Sign in to [vercel.com](https://vercel.com) with GitHub → **Add New → Project** → import this repository.
 2. Create the **API** project: Root Directory `server`, add its variables (`CLIENT_URL` = the frontend URL), deploy. Check `https://<api-domain>/api/health`.
