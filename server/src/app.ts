@@ -1,6 +1,6 @@
-import express from 'express';
+import express, { type RequestHandler } from 'express';
 import cors from 'cors';
-import helmet from 'helmet';
+import helmetModule, { type HelmetOptions } from 'helmet';
 
 import { env, isProduction } from './config/env.js';
 import apiRoutes from './routes/index.js';
@@ -8,6 +8,10 @@ import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { rateLimit } from './middleware/rateLimit.js';
 import { HttpError } from './utils/HttpError.js';
+
+// helmet's CommonJS typings make some compilers (e.g. Vercel's) see the default import as a namespace.
+const helmetExport = helmetModule as unknown as { default?: unknown };
+const helmet = (helmetExport.default ?? helmetModule) as (options?: HelmetOptions) => RequestHandler;
 
 // The app is built here but NOT started here (see server.ts).
 // Keeping them separate lets us reuse `app` later for tests or serverless deployment.
