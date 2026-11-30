@@ -2,7 +2,7 @@
 import { supabase } from '../lib/supabase.ts';
 import type { ApiErrorResponse, HealthResponse } from '../types/api.ts';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? '';
+const API_BASE_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '');
 
 /** Error thrown for failed API calls. `details` holds per-field validation messages. */
 export class ApiError extends Error {
