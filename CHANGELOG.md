@@ -21,6 +21,10 @@ First public release.
 - **Subscriptions:** Free and Pro plans with API-enforced limits, Razorpay **Test Mode** checkout, server-side HMAC signature verification, cancel and downgrade, payment history.
 - **Admin dashboard:** role-based access, user management (roles, plans), platform statistics and system overview.
 - **Security:** rate limiting, security headers, CORS allow-list, strict validation, `no-store` API responses, automated API security tests, SQL configuration audit and `SECURITY.md`.
-- **Deployment:** two Vercel projects (client and API) with SPA routing and security headers for the client.
+- **Deployment:** two Vercel projects (client and API) with SPA routing and security headers for the client. Live at <https://jobtrack-ai-poojitha.vercel.app>.
+
+### Fixed
+
+- API build on Vercel: `helmet` import now works with CommonJS typings (#18).
 
 [1.0.0]: https://github.com/Poojitha1203/jobtrack-ai/releases/tag/v1.0.0
