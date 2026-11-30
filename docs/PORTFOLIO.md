@@ -1,6 +1,6 @@
 # Portfolio kit
 
-Ready-to-use text for a portfolio site, resume and LinkedIn. Replace `<LIVE_URL>` with the deployed frontend URL.
+Ready-to-use text for a portfolio site, resume and LinkedIn. Live demo: https://jobtrack-ai-poojitha.vercel.app
 
 ## Project card
 
@@ -10,9 +10,9 @@ A full-stack SaaS-style app for managing a job search: Kanban pipeline, resume-t
 
 **Stack:** React 19 · TypeScript · Vite · Tailwind CSS v4 · Express 5 · Supabase (Postgres, Auth, Storage, RLS) · Razorpay Test Mode · Recharts · Vercel
 
-**Links:** [Live demo](<LIVE_URL>) · [Source code](https://github.com/Poojitha1203/jobtrack-ai)
+**Links:** [Live demo](https://jobtrack-ai-poojitha.vercel.app) · [Source code](https://github.com/Poojitha1203/jobtrack-ai)
 
-Suggested cover image: `docs/screenshots/dashboard.png`
+Suggested cover image: a screenshot of the dashboard.
 
 ## Short description (about 50 words)
 
@@ -39,7 +39,7 @@ What it does:
 
 What I learned: Postgres Row Level Security, designing a REST API in TypeScript, verifying payments on the server, and writing security tests.
 
-Live demo: <LIVE_URL>
+Live demo: https://jobtrack-ai-poojitha.vercel.app
 Code: https://github.com/Poojitha1203/jobtrack-ai
 
 #webdevelopment #react #typescript #supabase #fullstack
