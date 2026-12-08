@@ -19,7 +19,7 @@ export function ReminderList({ reminders, onToggleComplete, onEdit, onDelete }: 
   const [now] = useState(() => Date.now());
 
   return (
-    <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <ul className="divide-y divide-ink-100 overflow-hidden rounded-xl border border-ink-200 bg-surface">
       {reminders.map((reminder) => {
         const at = new Date(reminder.remindAt);
         const overdue = !reminder.isCompleted && at.getTime() <= now;
@@ -36,17 +36,17 @@ export function ReminderList({ reminders, onToggleComplete, onEdit, onDelete }: 
                 'mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
                 reminder.isCompleted
                   ? 'border-emerald-500 bg-emerald-500 text-white'
-                  : 'border-slate-300 text-transparent hover:border-brand-500 hover:text-brand-500',
+                  : 'border-ink-300 text-transparent hover:border-brand-500 hover:text-brand-500',
               )}
             >
               <Check className="size-3" strokeWidth={3} aria-hidden="true" />
             </button>
 
             <div className="min-w-0 flex-1">
-              <p className={cn('text-sm font-medium break-words', reminder.isCompleted ? 'text-slate-400 line-through' : 'text-slate-900')}>
+              <p className={cn('text-sm font-medium break-words', reminder.isCompleted ? 'text-ink-400 line-through' : 'text-ink-900')}>
                 {reminder.title}
               </p>
-              <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+              <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-500">
                 <span className={cn('font-medium', overdue && 'text-rose-600')}>
                   {overdue && 'Overdue · '}
                   {formatRelativeDay(at)} at {formatTime(at)}
@@ -60,7 +60,7 @@ export function ReminderList({ reminders, onToggleComplete, onEdit, onDelete }: 
                   </Link>
                 )}
               </p>
-              {reminder.notes && <p className="mt-1.5 line-clamp-2 text-sm text-slate-600">{reminder.notes}</p>}
+              {reminder.notes && <p className="mt-1.5 line-clamp-2 text-sm text-ink-600">{reminder.notes}</p>}
             </div>
 
             <div className="flex shrink-0 items-center gap-1">

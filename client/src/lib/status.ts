@@ -8,10 +8,10 @@ export const STATUS_META: Record<
   ApplicationStatus,
   { label: string; tone: BadgeTone; barClass: string }
 > = {
-  wishlist: { label: 'Wishlist', tone: 'neutral', barClass: 'bg-slate-400' },
+  wishlist: { label: 'Wishlist', tone: 'neutral', barClass: 'bg-ink-400' },
   applied: { label: 'Applied', tone: 'info', barClass: 'bg-sky-500' },
   assessment: { label: 'Assessment', tone: 'warning', barClass: 'bg-amber-500' },
-  interview: { label: 'Interview', tone: 'violet', barClass: 'bg-violet-500' },
+  interview: { label: 'Interview', tone: 'fuchsia', barClass: 'bg-fuchsia-500' },
   offer: { label: 'Offer', tone: 'success', barClass: 'bg-emerald-500' },
   rejected: { label: 'Rejected', tone: 'danger', barClass: 'bg-rose-500' },
 };

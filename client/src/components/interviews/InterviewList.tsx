@@ -44,9 +44,9 @@ export function InterviewList({ interviews, onEdit, onDelete, hideApplication, h
       {groupByDay(interviews).map(([day, items]) => (
         <section key={day} aria-label={dayHeading(items[0]!)}>
           {!hideDayHeadings && (
-            <h3 className="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">{dayHeading(items[0]!)}</h3>
+            <h3 className="mb-2 text-xs font-semibold tracking-wide text-ink-500 uppercase">{dayHeading(items[0]!)}</h3>
           )}
-          <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <ul className="divide-y divide-ink-100 overflow-hidden rounded-xl border border-ink-200 bg-surface">
             {items.map((interview) => {
               const start = new Date(interview.scheduledAt);
               const end = interviewEndTime(interview);
@@ -56,21 +56,21 @@ export function InterviewList({ interviews, onEdit, onDelete, hideApplication, h
               return (
                 <li key={interview.id} className="flex flex-col gap-3 p-4 @xl:flex-row @xl:items-center">
                   <div className="flex shrink-0 items-baseline gap-2 tabular-nums @xl:w-24 @xl:flex-col @xl:gap-0">
-                    <span className="text-sm font-semibold whitespace-nowrap text-slate-900">{formatTime(start)}</span>
-                    {end && <span className="text-xs whitespace-nowrap text-slate-400">to {formatTime(end)}</span>}
+                    <span className="text-sm font-semibold whitespace-nowrap text-ink-900">{formatTime(start)}</span>
+                    {end && <span className="text-xs whitespace-nowrap text-ink-400">to {formatTime(end)}</span>}
                   </div>
                   <div className="min-w-0 flex-1">
                     {!hideApplication && (
                       <Link
                         to={`/applications/${interview.application.id}`}
-                        className="block truncate text-sm font-medium text-slate-900 hover:text-brand-700"
+                        className="block truncate text-sm font-medium text-ink-900 hover:text-brand-700"
                       >
                         {interview.application.company.name} — {interview.application.jobTitle}
                       </Link>
                     )}
-                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
-                      <span className={hideApplication ? 'font-medium text-slate-900' : undefined}>{interview.round}</span>
-                      <span className="inline-flex items-center gap-1 text-slate-500">
+                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-600">
+                      <span className={hideApplication ? 'font-medium text-ink-900' : undefined}>{interview.round}</span>
+                      <span className="inline-flex items-center gap-1 text-ink-500">
                         <type.icon className="size-3.5" aria-hidden="true" /> {type.label}
                       </span>
                       <Badge tone={result.tone}>{result.label}</Badge>

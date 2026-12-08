@@ -22,21 +22,21 @@ export function ResumeCard({ resume, onView, onShowText, onMakeDefault, onRename
   const iconButton = buttonClasses({ variant: 'ghost', size: 'icon', className: 'size-8' });
 
   return (
-    <li className="flex flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <li className="flex flex-col rounded-xl border border-ink-200 bg-surface p-5 shadow-sm">
       <div className="flex items-start gap-3">
         <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
           <FileText className="size-5" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="truncate font-semibold text-slate-900">{resume.title}</h3>
+            <h3 className="truncate font-semibold text-ink-900">{resume.title}</h3>
             {resume.isDefault && (
               <Badge tone="brand">
                 <Star className="size-3 fill-current" aria-hidden="true" /> Default
               </Badge>
             )}
           </div>
-          <p className="truncate text-sm text-slate-500">{resume.fileName}</p>
+          <p className="truncate text-sm text-ink-500">{resume.fileName}</p>
         </div>
       </div>
 
@@ -46,9 +46,9 @@ export function ResumeCard({ resume, onView, onShowText, onMakeDefault, onRename
           ['Words', words ? words.toLocaleString() : '—'],
           ['Used in', `${resume.applicationCount} app${resume.applicationCount === 1 ? '' : 's'}`],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-lg bg-slate-50 px-2 py-2">
-            <dt className="text-[11px] text-slate-500">{label}</dt>
-            <dd className="text-sm font-medium text-slate-900">{value}</dd>
+          <div key={label} className="rounded-lg bg-ink-50 px-2 py-2">
+            <dt className="text-[11px] text-ink-500">{label}</dt>
+            <dd className="text-sm font-medium text-ink-900">{value}</dd>
           </div>
         ))}
       </dl>
@@ -59,9 +59,9 @@ export function ResumeCard({ resume, onView, onShowText, onMakeDefault, onRename
         </p>
       )}
 
-      <p className="mt-3 mb-4 text-xs text-slate-400">Uploaded {formatDateTime(resume.createdAt)}</p>
+      <p className="mt-3 mb-4 text-xs text-ink-400">Uploaded {formatDateTime(resume.createdAt)}</p>
 
-      <div className="mt-auto flex items-center gap-1 border-t border-slate-100 pt-3">
+      <div className="mt-auto flex items-center gap-1 border-t border-ink-100 pt-3">
         <Button variant="secondary" size="sm" onClick={() => onView(resume)}>
           <ExternalLink className="size-4" aria-hidden="true" /> View
         </Button>

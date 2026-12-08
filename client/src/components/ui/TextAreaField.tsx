@@ -16,7 +16,7 @@ export function TextAreaField({ label, error, hint, id, className, ...props }: T
 
   return (
     <div className={className}>
-      <label htmlFor={fieldId} className="block text-sm font-medium text-slate-700">
+      <label htmlFor={fieldId} className="block text-sm font-medium text-ink-700">
         {label}
       </label>
       <textarea
@@ -27,7 +27,7 @@ export function TextAreaField({ label, error, hint, id, className, ...props }: T
         {...props}
       />
       {message && (
-        <p id={messageId} className={cn('mt-1.5 text-xs', error ? 'text-rose-600' : 'text-slate-500')}>
+        <p id={messageId} className={cn('mt-1.5 text-xs', error ? 'text-rose-600' : 'text-ink-500')}>
           {message}
         </p>
       )}

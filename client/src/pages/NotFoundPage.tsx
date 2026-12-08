@@ -12,8 +12,8 @@ export function NotFoundPage() {
         <SearchX className="size-7" aria-hidden="true" />
       </span>
       <p className="mt-6 text-sm font-semibold text-brand-600">404</p>
-      <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">Page not found</h1>
-      <p className="mt-2 max-w-sm text-slate-500">
+      <h1 className="mt-1 text-3xl font-semibold tracking-tight text-ink-900">Page not found</h1>
+      <p className="mt-2 max-w-sm text-ink-500">
         The page you're looking for doesn't exist or may have moved.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">

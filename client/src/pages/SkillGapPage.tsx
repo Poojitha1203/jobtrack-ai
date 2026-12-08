@@ -33,8 +33,8 @@ const LEVEL_COLUMNS: { level: SkillLevel; title: string; hint: string }[] = [
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
     <Card className="p-4">
-      <p className="text-xs font-medium text-slate-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold text-slate-900 tabular-nums">{value}</p>
+      <p className="text-xs font-medium text-ink-500">{label}</p>
+      <p className="mt-1 text-2xl font-semibold text-ink-900 tabular-nums">{value}</p>
     </Card>
   );
 }
@@ -44,15 +44,15 @@ function GapRow({ skill, onLearn, onHave }: { skill: DemandedSkill; onLearn: () 
     <li className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="font-medium text-slate-900">{skill.name}</p>
+          <p className="font-medium text-ink-900">{skill.name}</p>
           {skill.priority && <Badge tone={PRIORITY[skill.priority].tone}>{PRIORITY[skill.priority].label}</Badge>}
           {skill.status === 'learning' && <Badge tone="brand">Learning · {skill.progress ?? 0}%</Badge>}
         </div>
-        <p className="mt-0.5 text-xs text-slate-500">
+        <p className="mt-0.5 text-xs text-ink-500">
           {skill.category} · in {skill.jobCount} job{skill.jobCount === 1 ? '' : 's'} ({skill.percentOfJobs}%)
           {skill.requiredIn > 0 && ` · required by ${skill.requiredIn}`}
         </p>
-        <div className="mt-2 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+        <div className="mt-2 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
           <div className="h-full rounded-full bg-brand-500" style={{ width: `${skill.percentOfJobs}%` }} />
         </div>
       </div>
@@ -167,7 +167,7 @@ export function SkillGapPage() {
             <EmptyState icon={CircleCheck} title="No gaps found" description="You cover every skill your saved jobs mention." />
           )}
           {report && report.gaps.length > 0 && (
-            <ul className="mt-2 divide-y divide-slate-100 border-t border-slate-100">
+            <ul className="mt-2 divide-y divide-ink-100 border-t border-ink-100">
               {report.gaps.slice(0, 15).map((skill) => (
                 <GapRow
                   key={skill.skillId}
@@ -179,7 +179,7 @@ export function SkillGapPage() {
             </ul>
           )}
           {report?.planLimited && (
-            <div className="border-t border-slate-100 p-4">
+            <div className="border-t border-ink-100 p-4">
               <UpgradeBanner>
                 {report.planLimited.hiddenGaps} more skill gap{report.planLimited.hiddenGaps === 1 ? '' : 's'} found. Upgrade to Pro for
                 the full learning plan.
@@ -195,15 +195,15 @@ export function SkillGapPage() {
               {report?.categories.map((c) => (
                 <li key={c.category}>
                   <div className="flex justify-between text-xs">
-                    <span className="font-medium text-slate-700">{c.category}</span>
-                    <span className="text-slate-500 tabular-nums">{c.have}/{c.demanded} covered</span>
+                    <span className="font-medium text-ink-700">{c.category}</span>
+                    <span className="text-ink-500 tabular-nums">{c.have}/{c.demanded} covered</span>
                   </div>
                   <div className="mt-1 h-2 overflow-hidden rounded-full bg-rose-100" aria-hidden="true">
                     <div className="h-full rounded-full bg-emerald-500" style={{ width: `${(c.have / c.demanded) * 100}%` }} />
                   </div>
                 </li>
               ))}
-              {report?.categories.length === 0 && <li className="text-sm text-slate-500">No data yet.</li>}
+              {report?.categories.length === 0 && <li className="text-sm text-ink-500">No data yet.</li>}
             </ul>
           </Card>
 
@@ -213,16 +213,16 @@ export function SkillGapPage() {
               {learningGoals.map((s) => (
                 <li key={s.skillId}>
                   <div className="flex justify-between text-sm">
-                    <span className="font-medium text-slate-800">{s.name}</span>
-                    <span className="text-slate-500 tabular-nums">{s.progress}%</span>
+                    <span className="font-medium text-ink-800">{s.name}</span>
+                    <span className="text-ink-500 tabular-nums">{s.progress}%</span>
                   </div>
-                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
                     <div className="h-full rounded-full bg-brand-500" style={{ width: `${s.progress}%` }} />
                   </div>
                 </li>
               ))}
               {learningGoals.length === 0 && (
-                <li className="text-sm text-slate-500">Use “Start learning” on a gap, or the flag on one of your skills.</li>
+                <li className="text-sm text-ink-500">Use “Start learning” on a gap, or the flag on one of your skills.</li>
               )}
             </ul>
           </Card>
@@ -231,7 +231,7 @@ export function SkillGapPage() {
 
       <Card>
         <CardHeader title="My skills" description="Grouped by level. Drag the slider to track progress." />
-        <form onSubmit={addSkill} noValidate className="grid gap-3 border-b border-slate-100 p-5 sm:grid-cols-[1fr_12rem_auto] sm:items-end">
+        <form onSubmit={addSkill} noValidate className="grid gap-3 border-b border-ink-100 p-5 sm:grid-cols-[1fr_12rem_auto] sm:items-end">
           <TextField
             label="Add a skill"
             list="skill-catalog-options"
@@ -258,11 +258,11 @@ export function SkillGapPage() {
             {LEVEL_COLUMNS.map((col) => {
               const skills = mine.data?.filter((s) => s.level === col.level) ?? [];
               return (
-                <section key={col.level} aria-label={`${col.title} skills`} className="rounded-xl bg-slate-50 p-3">
-                  <h3 className="text-sm font-semibold text-slate-800">
-                    {col.title} <span className="font-normal text-slate-400">· {skills.length}</span>
+                <section key={col.level} aria-label={`${col.title} skills`} className="rounded-xl bg-ink-50 p-3">
+                  <h3 className="text-sm font-semibold text-ink-800">
+                    {col.title} <span className="font-normal text-ink-400">· {skills.length}</span>
                   </h3>
-                  <p className="text-xs text-slate-500">{col.hint}</p>
+                  <p className="text-xs text-ink-500">{col.hint}</p>
                   <ul className="mt-3 space-y-2">
                     {skills.map((s) => (
                       <MySkillCard

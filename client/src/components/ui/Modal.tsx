@@ -38,24 +38,24 @@ export function Modal({ open, onClose, title, description, size = 'md', children
         if (event.target === event.currentTarget) onClose();
       }}
       className={cn(
-        'm-auto w-[calc(100%-2rem)] rounded-2xl bg-white p-0 text-slate-900 shadow-xl',
-        'backdrop:bg-slate-900/50',
+        'm-auto w-[calc(100%-2rem)] rounded-2xl bg-surface p-0 text-ink-900 shadow-xl',
+        'backdrop:bg-ink-900/50',
         SIZES[size],
       )}
     >
       {open && (
         <div className="flex max-h-[calc(100dvh-4rem)] flex-col">
-          <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-4">
+          <div className="flex items-start justify-between gap-4 border-b border-ink-100 px-6 py-4">
             <div className="min-w-0">
               <h2 id={titleId} className="text-lg font-semibold">
                 {title}
               </h2>
-              {description && <p className="mt-0.5 text-sm text-slate-500">{description}</p>}
+              {description && <p className="mt-0.5 text-sm text-ink-500">{description}</p>}
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="-mr-2 rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+              className="-mr-2 rounded-lg p-2 text-ink-400 hover:bg-ink-100 hover:text-ink-600"
               aria-label="Close"
             >
               <X className="size-5" aria-hidden="true" />
@@ -71,7 +71,7 @@ export function Modal({ open, onClose, title, description, size = 'md', children
 /** Sticky action row for the bottom of a modal. */
 export function ModalFooter({ children }: { children: ReactNode }) {
   return (
-    <div className="sticky bottom-0 flex flex-col-reverse gap-3 border-t border-slate-100 bg-white px-6 py-4 sm:flex-row sm:justify-end">
+    <div className="sticky bottom-0 flex flex-col-reverse gap-3 border-t border-ink-100 bg-surface px-6 py-4 sm:flex-row sm:justify-end">
       {children}
     </div>
   );

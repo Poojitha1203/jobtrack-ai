@@ -49,7 +49,7 @@ export function useInterviewDialogs(onChanged: () => void) {
         message={
           toDelete && (
             <>
-              <strong className="text-slate-900">{toDelete.round}</strong> with {toDelete.application.company.name} will be
+              <strong className="text-ink-900">{toDelete.round}</strong> with {toDelete.application.company.name} will be
               permanently deleted.
             </>
           )

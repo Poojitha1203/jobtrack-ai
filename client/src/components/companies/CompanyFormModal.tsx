@@ -74,7 +74,7 @@ function CompanyForm({ company, onClose, onSaved }: Omit<CompanyFormModalProps, 
           <TextField label="Industry" placeholder="e.g. Fintech" maxLength={100} {...bind('industry')} />
           <TextField label="Location" placeholder="e.g. Bengaluru" maxLength={150} className="sm:col-span-2" {...bind('location')} />
         </div>
-        <div className="grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-2">
+        <div className="grid gap-4 border-t border-ink-100 pt-5 sm:grid-cols-2">
           <TextField label="Contact person" placeholder="Recruiter or hiring manager" maxLength={100} {...bind('contactName')} />
           <TextField label="Contact email" type="email" maxLength={254} {...bind('contactEmail')} />
           <TextAreaField label="Notes" rows={4} maxLength={5000} className="sm:col-span-2" {...bind('notes')} />

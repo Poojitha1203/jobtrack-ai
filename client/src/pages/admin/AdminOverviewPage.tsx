@@ -31,8 +31,8 @@ function formatUptime(seconds: number) {
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-4 py-2.5">
-      <dt className="text-sm text-slate-500">{label}</dt>
-      <dd className="text-right text-sm font-medium text-slate-900 tabular-nums">{children}</dd>
+      <dt className="text-sm text-ink-500">{label}</dt>
+      <dd className="text-right text-sm font-medium text-ink-900 tabular-nums">{children}</dd>
     </div>
   );
 }
@@ -45,21 +45,21 @@ function SubscriptionCard({ subscriptions, payments }: Pick<AdminOverview, 'subs
       <CardHeader title="Subscriptions" description="Razorpay test mode — no real money." />
       <div className="px-5 pt-4">
         <div className="flex items-baseline justify-between text-sm">
-          <span className="text-slate-600">
-            <span className="font-semibold text-slate-900 tabular-nums">{subscriptions.pro}</span> Pro ·{' '}
-            <span className="font-semibold text-slate-900 tabular-nums">{subscriptions.free}</span> Free
+          <span className="text-ink-600">
+            <span className="font-semibold text-ink-900 tabular-nums">{subscriptions.pro}</span> Pro ·{' '}
+            <span className="font-semibold text-ink-900 tabular-nums">{subscriptions.free}</span> Free
           </span>
-          <span className="text-slate-500">{subscriptions.conversionRate}% on Pro</span>
+          <span className="text-ink-500">{subscriptions.conversionRate}% on Pro</span>
         </div>
         <div
-          className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"
+          className="mt-2 h-2 overflow-hidden rounded-full bg-ink-100"
           role="img"
           aria-label={`${subscriptions.pro} of ${total} users on Pro`}
         >
           <div className="h-full rounded-full bg-brand-600" style={{ width: `${proShare}%` }} />
         </div>
       </div>
-      <dl className="divide-y divide-slate-100 px-5 pb-2">
+      <dl className="divide-y divide-ink-100 px-5 pb-2">
         <Row label="Test revenue (paid)">{rupees(payments.revenuePaise)}</Row>
         <Row label="Paid payments">{payments.paid}</Row>
         <Row label="Failed payments">{payments.failed}</Row>
@@ -74,7 +74,7 @@ function SystemCard({ system, activity }: Pick<AdminOverview, 'system' | 'activi
   return (
     <Card>
       <CardHeader title="System" description={`Checked ${formatDateTime(system.generatedAt)}`} />
-      <dl className="mt-2 divide-y divide-slate-100 px-5 pb-2">
+      <dl className="mt-2 divide-y divide-ink-100 px-5 pb-2">
         <Row label="API">
           <Badge tone="success">Online</Badge>
         </Row>
@@ -116,10 +116,10 @@ function RecentPayments({ items, error }: { items?: AdminPayment[]; error?: Erro
             {[0, 1, 2].map((i) => <Skeleton key={i} className="h-8 w-full" />)}
           </div>
         ) : items.length === 0 ? (
-          <p className="px-5 pb-5 text-sm text-slate-500">No payments yet.</p>
+          <p className="px-5 pb-5 text-sm text-ink-500">No payments yet.</p>
         ) : (
           <table className="w-full text-left text-sm">
-            <thead className="border-y border-slate-100 bg-slate-50 text-xs text-slate-500">
+            <thead className="border-y border-ink-100 bg-ink-50 text-xs text-ink-500">
               <tr>
                 <th scope="col" className="px-5 py-2 font-medium">User</th>
                 <th scope="col" className="px-5 py-2 font-medium">Date</th>
@@ -127,12 +127,12 @@ function RecentPayments({ items, error }: { items?: AdminPayment[]; error?: Erro
                 <th scope="col" className="px-5 py-2 font-medium">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-ink-100">
               {items.map((p) => (
                 <tr key={p.id}>
-                  <td className="max-w-56 truncate px-5 py-3 text-slate-900">{p.userEmail}</td>
-                  <td className="px-5 py-3 whitespace-nowrap text-slate-600">{formatDateTime(p.createdAt)}</td>
-                  <td className="px-5 py-3 text-right text-slate-900 tabular-nums">{rupees(p.amount)}</td>
+                  <td className="max-w-56 truncate px-5 py-3 text-ink-900">{p.userEmail}</td>
+                  <td className="px-5 py-3 whitespace-nowrap text-ink-600">{formatDateTime(p.createdAt)}</td>
+                  <td className="px-5 py-3 text-right text-ink-900 tabular-nums">{rupees(p.amount)}</td>
                   <td className="px-5 py-3">
                     <Badge tone={PAYMENT_STATUS[p.status].tone}>{PAYMENT_STATUS[p.status].label}</Badge>
                   </td>
@@ -214,7 +214,7 @@ export function AdminOverviewPage() {
         <StatCard label="Total users" value={users.total.toLocaleString()} hint={`+${users.newLast30Days} in the last 30 days · ${users.admins} admin${users.admins === 1 ? '' : 's'}`} icon={Users} />
         <StatCard label="Active users" value={users.activeLast30Days.toLocaleString()} hint="Updated an application in the last 30 days" icon={UserCheck} accent="emerald" />
         <StatCard label="Applications" value={applications.total.toLocaleString()} hint={`+${applications.newLast30Days} in 30 days · ${applications.averagePerUser} per user`} icon={BriefcaseBusiness} accent="sky" />
-        <StatCard label="Pro subscribers" value={subscriptions.pro.toLocaleString()} hint={`${subscriptions.conversionRate}% of users · ${subscriptions.cancelScheduled} cancelling`} icon={Sparkles} accent="violet" />
+        <StatCard label="Pro subscribers" value={subscriptions.pro.toLocaleString()} hint={`${subscriptions.conversionRate}% of users · ${subscriptions.cancelScheduled} cancelling`} icon={Sparkles} accent="fuchsia" />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">

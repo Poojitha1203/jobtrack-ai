@@ -38,7 +38,7 @@ export function UpcomingInterviews({ interviews }: { interviews: Interview[] | u
             const date = new Date(interview.scheduledAt);
             const TypeIcon = INTERVIEW_TYPE_META[interview.interviewType].icon;
             return (
-              <li key={interview.id} className="flex gap-3 rounded-lg border border-slate-100 p-3">
+              <li key={interview.id} className="flex gap-3 rounded-lg border border-ink-100 p-3">
                 <div className="flex w-12 shrink-0 flex-col items-center justify-center rounded-md bg-brand-50 py-1.5 text-brand-700">
                   <span className="text-[11px] font-medium uppercase">{monthFormat.format(date)}</span>
                   <span className="text-lg leading-none font-semibold">{date.getDate()}</span>
@@ -46,15 +46,15 @@ export function UpcomingInterviews({ interviews }: { interviews: Interview[] | u
                 <div className="min-w-0 flex-1">
                   <Link
                     to={`/applications/${interview.application.id}`}
-                    className="block truncate text-sm font-medium text-slate-900 hover:text-brand-700"
+                    className="block truncate text-sm font-medium text-ink-900 hover:text-brand-700"
                   >
                     {interview.application.company.name}
                   </Link>
-                  <p className="truncate text-xs text-slate-500">
+                  <p className="truncate text-xs text-ink-500">
                     {interview.application.jobTitle} · {interview.round}
                   </p>
-                  <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-600">
-                    <TypeIcon className="size-3.5 text-slate-400" aria-hidden="true" />
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-ink-600">
+                    <TypeIcon className="size-3.5 text-ink-400" aria-hidden="true" />
                     {formatRelativeDay(date)} at {formatTime(date)}
                   </p>
                 </div>

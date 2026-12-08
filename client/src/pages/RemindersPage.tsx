@@ -26,7 +26,7 @@ function Section({ title, tone, reminders, actions }: {
   if (reminders.length === 0) return null;
   return (
     <section className="space-y-2">
-      <h2 className={cn('text-xs font-semibold tracking-wide uppercase', tone === 'danger' ? 'text-rose-600' : 'text-slate-500')}>
+      <h2 className={cn('text-xs font-semibold tracking-wide uppercase', tone === 'danger' ? 'text-rose-600' : 'text-ink-500')}>
         {title} · {reminders.length}
       </h2>
       <ReminderList reminders={reminders} {...actions} />
@@ -65,7 +65,7 @@ export function RemindersPage() {
         actions={addButton}
       />
 
-      <div role="tablist" aria-label="Reminder filter" className="inline-flex rounded-lg bg-slate-100 p-1">
+      <div role="tablist" aria-label="Reminder filter" className="inline-flex rounded-lg bg-ink-100 p-1">
         {(['open', 'completed'] as const).map((t) => (
           <button
             key={t}
@@ -75,7 +75,7 @@ export function RemindersPage() {
             onClick={() => setTab(t)}
             className={cn(
               'rounded-md px-4 py-1.5 text-sm font-medium capitalize transition',
-              tab === t ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700',
+              tab === t ? 'bg-surface text-ink-900 shadow-sm' : 'text-ink-500 hover:text-ink-700',
             )}
           >
             {t}
