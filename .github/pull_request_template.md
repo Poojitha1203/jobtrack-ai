@@ -15,7 +15,7 @@
 
 ## Checklist
 - [ ] Feature works locally
-- [ ] `npm run lint` and `npm run build` pass
+- [ ] `npm run check` passes locally and the CI checks are green
 - [ ] No console errors
 - [ ] No secrets committed (`.env` files are ignored)
 - [ ] Responsive UI tested

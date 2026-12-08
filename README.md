@@ -2,6 +2,7 @@
 
 A full-stack job application tracker and career management platform. Track every application on a Kanban board, manage companies, interviews and reminders, compare your resume with job descriptions, find skill gaps, practise interview questions and see how your job search is going — all from one dashboard.
 
+[![CI](https://github.com/Poojitha1203/jobtrack-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Poojitha1203/jobtrack-ai/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB)
 ![Express](https://img.shields.io/badge/Express_5-000000?logo=express&logoColor=white)
@@ -170,7 +171,9 @@ In development, Vite proxies `/api/*` requests to the Express server, so the fro
 | `npm run dev:server` | Start only the API (auto-restarts)       |
 | `npm run build`      | Type-check and build the frontend        |
 | `npm run lint`       | Lint the frontend                        |
-| `npm test -w server` | Run server unit and security tests (Node test runner) |
+| `npm run typecheck`  | Type-check the server                    |
+| `npm test`           | Run server unit and security tests (Node test runner) |
+| `npm run check`      | Everything CI runs: lint, type check, tests, build |
 
 ## REST API
 
@@ -282,10 +285,10 @@ Notes:
 ## Testing
 
 ```bash
-npm test -w server   # 84 unit + security tests
-npm run lint         # ESLint (client)
-npm run build        # type-check and build the client
+npm run check   # lint + server type check + 84 tests + client build (same as CI)
 ```
+
+**Continuous integration:** [GitHub Actions](.github/workflows/ci.yml) runs on every pull request and push to `dev` and `main`, with two parallel jobs on Node 22 — *Server* (type check, tests) and *Client* (lint, build). No secrets are needed: the security tests use a fake, unreachable Supabase.
 
 Server tests cover the job match and skill gap engine, analytics, interview recommendations, plan resolution, payment signatures, every protected endpoint's authentication, admin authorization, CORS, headers, rate limiting and input validation. See [SECURITY.md](SECURITY.md) for the database checks and the manual two-account test.
 
