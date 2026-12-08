@@ -86,8 +86,8 @@ export function CalendarPage() {
 
       <div className="grid gap-6 xl:grid-cols-3">
         <Card className="overflow-hidden xl:col-span-2">
-          <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-3">
-            <h2 className="text-base font-semibold text-slate-900" aria-live="polite">
+          <div className="flex items-center justify-between gap-3 border-b border-ink-100 px-4 py-3">
+            <h2 className="text-base font-semibold text-ink-900" aria-live="polite">
               {monthTitle.format(month)}
             </h2>
             <div className="flex items-center gap-1">
@@ -104,7 +104,7 @@ export function CalendarPage() {
           </div>
 
           <div className={cn('transition-opacity', loading && 'opacity-60')}>
-            <div className="grid grid-cols-7 border-b border-slate-100 bg-slate-50 text-center text-xs font-medium text-slate-500">
+            <div className="grid grid-cols-7 border-b border-ink-100 bg-ink-50 text-center text-xs font-medium text-ink-500">
               {WEEKDAYS.map((d) => (
                 <div key={d} className="py-2">{d}</div>
               ))}
@@ -133,8 +133,8 @@ export function CalendarPage() {
                     aria-pressed={isSelected}
                     aria-label={[formatLongDate(day), ...counts].join(', ')}
                     className={cn(
-                      'flex min-h-16 flex-col gap-1 border-r border-b border-slate-100 p-1.5 text-left transition-colors sm:min-h-24 sm:p-2 [&:nth-child(7n)]:border-r-0',
-                      inMonth ? 'bg-white hover:bg-slate-50' : 'bg-slate-50/60 text-slate-400 hover:bg-slate-100',
+                      'flex min-h-16 flex-col gap-1 border-r border-b border-ink-100 p-1.5 text-left transition-colors sm:min-h-24 sm:p-2 [&:nth-child(7n)]:border-r-0',
+                      inMonth ? 'bg-surface hover:bg-ink-50' : 'bg-ink-50/60 text-ink-400 hover:bg-ink-100',
                       isSelected && 'bg-brand-50 ring-2 ring-brand-500 ring-inset hover:bg-brand-50',
                     )}
                   >
@@ -150,7 +150,7 @@ export function CalendarPage() {
                       <>
                         <span className="flex flex-wrap gap-0.5 sm:hidden" aria-hidden="true">
                           {entries.slice(0, 4).map((e) => (
-                            <span key={e.id} className={cn('size-1.5 rounded-full', e.kind === 'interview' ? 'bg-violet-500' : 'bg-amber-500')} />
+                            <span key={e.id} className={cn('size-1.5 rounded-full', e.kind === 'interview' ? 'bg-fuchsia-500' : 'bg-amber-500')} />
                           ))}
                         </span>
                         <span className="hidden w-full space-y-0.5 sm:block" aria-hidden="true">
@@ -159,14 +159,14 @@ export function CalendarPage() {
                               key={e.id}
                               className={cn(
                                 'block truncate rounded px-1.5 py-0.5 text-[11px] font-medium',
-                                e.kind === 'interview' ? 'bg-violet-100 text-violet-800' : 'bg-amber-100 text-amber-900',
+                                e.kind === 'interview' ? 'bg-fuchsia-100 text-fuchsia-800' : 'bg-amber-100 text-amber-900',
                                 e.kind === 'reminder' && e.done && 'line-through opacity-60',
                               )}
                             >
                               {formatTime(new Date(e.at))} {e.label}
                             </span>
                           ))}
-                          {entries.length > 2 && <span className="block px-1 text-[11px] text-slate-500">+{entries.length - 2} more</span>}
+                          {entries.length > 2 && <span className="block px-1 text-[11px] text-ink-500">+{entries.length - 2} more</span>}
                         </span>
                       </>
                     )}
@@ -199,7 +199,7 @@ export function CalendarPage() {
             )}
             {selectedReminders.length > 0 && (
               <section className="space-y-2">
-                <h3 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">Reminders</h3>
+                <h3 className="text-xs font-semibold tracking-wide text-ink-500 uppercase">Reminders</h3>
                 <ReminderList
                   reminders={selectedReminders}
                   onToggleComplete={reminderDialogs.toggleComplete}

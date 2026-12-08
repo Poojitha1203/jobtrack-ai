@@ -116,7 +116,7 @@ export function ApplicationForm({ initialValues, companies, resumes, submitLabel
           </div>
         </fieldset>
 
-        <fieldset className="grid gap-4 border-t border-slate-100 pt-6 sm:grid-cols-3">
+        <fieldset className="grid gap-4 border-t border-ink-100 pt-6 sm:grid-cols-3">
           <legend className="sr-only">Salary and source</legend>
           <TextField label="Salary from" type="number" inputMode="numeric" min={0} step={1} {...bind('salaryMin')} />
           <TextField label="Salary to" type="number" inputMode="numeric" min={0} step={1} {...bind('salaryMax')} />
@@ -155,7 +155,7 @@ export function ApplicationForm({ initialValues, companies, resumes, submitLabel
           </SelectField>
         </fieldset>
 
-        <fieldset className="space-y-4 border-t border-slate-100 pt-6">
+        <fieldset className="space-y-4 border-t border-ink-100 pt-6">
           <legend className="sr-only">Description and notes</legend>
           <TextAreaField
             label="Job description"

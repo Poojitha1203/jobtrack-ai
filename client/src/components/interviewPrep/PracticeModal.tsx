@@ -74,21 +74,21 @@ function PracticeSession({ questions, onClose, onRate }: Omit<PracticeModalProps
   return (
     <>
       <div className="space-y-5 px-6 py-5">
-        <div className="flex items-center justify-between text-xs text-slate-500">
+        <div className="flex items-center justify-between text-xs text-ink-500">
           <span>Question {index + 1} of {deck.length}</span>
           <div className="flex gap-1.5">
             <Badge tone="brand">{CATEGORY_LABELS[current.category]}</Badge>
             <Badge tone={difficulty.tone}>{difficulty.label}</Badge>
           </div>
         </div>
-        <div className="h-1.5 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+        <div className="h-1.5 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
           <div className="h-full rounded-full bg-brand-500 transition-all" style={{ width: `${(index / deck.length) * 100}%` }} />
         </div>
-        <p className="text-lg font-semibold text-slate-900">{current.question}</p>
+        <p className="text-lg font-semibold text-ink-900">{current.question}</p>
         {revealed ? (
-          <p className="rounded-lg bg-slate-50 p-4 text-sm leading-relaxed text-slate-700">{current.suggestedAnswer}</p>
+          <p className="rounded-lg bg-ink-50 p-4 text-sm leading-relaxed text-ink-700">{current.suggestedAnswer}</p>
         ) : (
-          <p className="rounded-lg border border-dashed border-slate-200 p-4 text-sm text-slate-500">
+          <p className="rounded-lg border border-dashed border-ink-200 p-4 text-sm text-ink-500">
             Answer out loud as if you were in the interview, then reveal the suggested answer.
           </p>
         )}

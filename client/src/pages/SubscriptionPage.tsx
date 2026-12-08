@@ -48,11 +48,11 @@ function Meter({ label, used, limit }: { label: string; used: number; limit: num
   return (
     <div>
       <div className="flex justify-between text-sm">
-        <span className="text-slate-600">{label}</span>
-        <span className="font-medium text-slate-900 tabular-nums">{limit === null ? `${used} · unlimited` : `${used} / ${limit}`}</span>
+        <span className="text-ink-600">{label}</span>
+        <span className="font-medium text-ink-900 tabular-nums">{limit === null ? `${used} · unlimited` : `${used} / ${limit}`}</span>
       </div>
       {limit !== null && (
-        <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+        <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
           <div className={cn('h-full rounded-full', pct >= 90 ? 'bg-rose-500' : 'bg-brand-600')} style={{ width: `${pct}%` }} />
         </div>
       )}
@@ -79,16 +79,16 @@ function CurrentPlan({ billing }: { billing: BillingOverview }) {
   return (
     <Card className="p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-3">
-        <span className={cn('flex size-11 items-center justify-center rounded-xl', isPro ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600')}>
+        <span className={cn('flex size-11 items-center justify-center rounded-xl', isPro ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-600')}>
           <CreditCard className="size-5" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-sm text-slate-500">Current plan</p>
-          <p className="text-xl font-semibold text-slate-900">{isPro ? 'Pro' : 'Free'}</p>
+          <p className="text-sm text-ink-500">Current plan</p>
+          <p className="text-xl font-semibold text-ink-900">{isPro ? 'Pro' : 'Free'}</p>
         </div>
         {statusBadge}
       </div>
-      {detail && <p className="mt-3 text-sm text-slate-600">{detail}</p>}
+      {detail && <p className="mt-3 text-sm text-ink-600">{detail}</p>}
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <Meter label="Applications" used={billing.usage.applications} limit={billing.limits.applications} />
         <Meter label="Resumes" used={billing.usage.resumes} limit={billing.limits.resumes} />
@@ -203,20 +203,20 @@ export function SubscriptionPage() {
           return (
             <Card key={plan.id} className={cn('flex flex-col p-6', highlighted && 'ring-2 ring-brand-600')}>
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-slate-900">{plan.name}</h2>
+                <h2 className="text-lg font-semibold text-ink-900">{plan.name}</h2>
                 {current && <Badge tone="brand">Current plan</Badge>}
               </div>
               <p className="mt-3">
-                <span className="text-3xl font-bold tracking-tight text-slate-900">{rupees(plan.pricePaise)}</span>
-                <span className="text-sm text-slate-500">{plan.pricePaise ? ' / 30 days (test)' : ' forever'}</span>
+                <span className="text-3xl font-bold tracking-tight text-ink-900">{rupees(plan.pricePaise)}</span>
+                <span className="text-sm text-ink-500">{plan.pricePaise ? ' / 30 days (test)' : ' forever'}</span>
               </p>
               <ul className="mt-5 flex-1 space-y-2.5 text-sm">
                 {features(plan.limits).map((f) => (
-                  <li key={f.text} className={cn('flex gap-2', f.included ? 'text-slate-700' : 'text-slate-400')}>
+                  <li key={f.text} className={cn('flex gap-2', f.included ? 'text-ink-700' : 'text-ink-400')}>
                     {f.included ? (
                       <CircleCheck className="size-5 shrink-0 text-brand-600" aria-hidden="true" />
                     ) : (
-                      <CircleMinus className="size-5 shrink-0 text-slate-300" aria-hidden="true" />
+                      <CircleMinus className="size-5 shrink-0 text-ink-300" aria-hidden="true" />
                     )}
                     <span>
                       {f.text}
@@ -261,7 +261,7 @@ export function SubscriptionPage() {
         {payments.data && payments.data.length > 0 && (
           <div className="overflow-x-auto">
             <table className="mt-4 w-full min-w-[34rem] text-left text-sm">
-              <thead className="border-y border-slate-100 bg-slate-50 text-xs text-slate-500">
+              <thead className="border-y border-ink-100 bg-ink-50 text-xs text-ink-500">
                 <tr>
                   <th scope="col" className="px-5 py-2.5 font-medium">Date</th>
                   <th scope="col" className="px-5 py-2.5 font-medium">Plan</th>
@@ -270,14 +270,14 @@ export function SubscriptionPage() {
                   <th scope="col" className="px-5 py-2.5 font-medium">Payment ID</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-ink-100">
                 {payments.data.map((p) => (
                   <tr key={p.id}>
-                    <td className="px-5 py-3 whitespace-nowrap text-slate-700">{formatDateTime(p.createdAt)}</td>
-                    <td className="px-5 py-3 text-slate-700 capitalize">{p.plan}</td>
-                    <td className="px-5 py-3 text-right text-slate-900 tabular-nums">{rupees(p.amount)}</td>
+                    <td className="px-5 py-3 whitespace-nowrap text-ink-700">{formatDateTime(p.createdAt)}</td>
+                    <td className="px-5 py-3 text-ink-700 capitalize">{p.plan}</td>
+                    <td className="px-5 py-3 text-right text-ink-900 tabular-nums">{rupees(p.amount)}</td>
                     <td className="px-5 py-3"><Badge tone={PAYMENT_STATUS[p.status].tone}>{PAYMENT_STATUS[p.status].label}</Badge></td>
-                    <td className="px-5 py-3 font-mono text-xs text-slate-500">{p.paymentId ?? '—'}</td>
+                    <td className="px-5 py-3 font-mono text-xs text-ink-500">{p.paymentId ?? '—'}</td>
                   </tr>
                 ))}
               </tbody>

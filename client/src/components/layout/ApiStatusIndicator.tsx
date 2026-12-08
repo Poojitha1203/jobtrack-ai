@@ -11,7 +11,7 @@ const LABELS: Record<ApiState, string> = {
 };
 
 const DOTS: Record<ApiState, string> = {
-  checking: 'bg-slate-300',
+  checking: 'bg-ink-300',
   online: 'bg-emerald-500',
   offline: 'bg-rose-500',
 };
@@ -32,7 +32,7 @@ export function ApiStatusIndicator() {
   }, []);
 
   return (
-    <p className="flex items-center gap-2 text-xs text-slate-500" role="status">
+    <p className="flex items-center gap-2 text-xs text-ink-500" role="status">
       <span className={cn('size-2 rounded-full', DOTS[state])} aria-hidden="true" />
       {LABELS[state]}
     </p>

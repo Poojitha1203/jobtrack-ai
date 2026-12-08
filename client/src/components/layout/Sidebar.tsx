@@ -23,7 +23,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
       {/* Dark overlay behind the drawer on mobile. Clicking it closes the menu. */}
       {open && (
         <div
-          className="fixed inset-0 z-30 bg-slate-900/40 backdrop-blur-[1px] lg:hidden"
+          className="fixed inset-0 z-30 bg-ink-900/40 backdrop-blur-[1px] lg:hidden"
           onClick={onClose}
           aria-hidden="true"
         />
@@ -32,7 +32,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
       <aside
         id="app-sidebar"
         className={cn(
-          'fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-200 bg-white',
+          'fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-ink-200 bg-surface',
           'transition-transform duration-200 ease-out lg:translate-x-0',
           // When closed on mobile: slide off-screen AND make invisible, so keyboard users
           // can't tab into hidden links. `lg:visible` keeps it visible on desktop.
@@ -56,7 +56,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
         <nav className="flex-1 overflow-y-auto px-3 pb-4" aria-label="Main">
           {sections.map((section) => (
             <div key={section.title} className="mt-5 first:mt-2">
-              <p className="px-3 text-xs font-semibold tracking-wide text-slate-400 uppercase">
+              <p className="px-3 text-xs font-semibold tracking-wide text-ink-400 uppercase">
                 {section.title}
               </p>
               <ul className="mt-2 space-y-0.5">
@@ -71,7 +71,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
                           'group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                           isActive
                             ? 'bg-brand-50 text-brand-700'
-                            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+                            : 'text-ink-600 hover:bg-ink-100 hover:text-ink-900',
                         )
                       }
                     >
@@ -80,7 +80,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
                           <Icon
                             className={cn(
                               'size-[18px] shrink-0',
-                              isActive ? 'text-brand-600' : 'text-slate-400 group-hover:text-slate-600',
+                              isActive ? 'text-brand-600' : 'text-ink-400 group-hover:text-ink-600',
                             )}
                             aria-hidden="true"
                           />
@@ -95,7 +95,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           ))}
         </nav>
 
-        <div className="space-y-4 border-t border-slate-200 p-4">
+        <div className="space-y-4 border-t border-ink-200 p-4">
           {isPro ? (
             <Link
               to="/subscription"
@@ -115,7 +115,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
               <Link
                 to="/subscription"
                 onClick={onClose}
-                className="mt-3 inline-flex rounded-md bg-white px-2.5 py-1 text-xs font-semibold text-brand-700 hover:bg-brand-50"
+                className="mt-3 inline-flex rounded-md bg-surface px-2.5 py-1 text-xs font-semibold text-brand-700 hover:bg-brand-50"
               >
                 View plans
               </Link>

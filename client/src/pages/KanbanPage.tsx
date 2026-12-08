@@ -18,10 +18,10 @@ function BoardSkeleton() {
   return (
     <div className="flex gap-4 overflow-hidden" role="status" aria-label="Loading board">
       {APPLICATION_STATUSES.map((status) => (
-        <div key={status} className="w-72 shrink-0 space-y-2 rounded-xl bg-slate-100 p-3">
+        <div key={status} className="w-72 shrink-0 space-y-2 rounded-xl bg-ink-100 p-3">
           <Skeleton className="h-4 w-24" />
-          <div className="h-24 w-full animate-pulse rounded-lg bg-white" />
-          <div className="h-24 w-full animate-pulse rounded-lg bg-white" />
+          <div className="h-24 w-full animate-pulse rounded-lg bg-surface" />
+          <div className="h-24 w-full animate-pulse rounded-lg bg-surface" />
         </div>
       ))}
     </div>

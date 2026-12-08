@@ -21,7 +21,7 @@ export function WeeklyGoal({ sent, goal }: WeeklyGoalProps) {
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-5 py-6">
         <div className="relative size-36">
           <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden="true">
-            <circle cx="60" cy="60" r={RADIUS} fill="none" strokeWidth="10" className="stroke-slate-100" />
+            <circle cx="60" cy="60" r={RADIUS} fill="none" strokeWidth="10" className="stroke-ink-100" />
             <circle
               cx="60"
               cy="60"
@@ -35,14 +35,14 @@ export function WeeklyGoal({ sent, goal }: WeeklyGoalProps) {
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-3xl font-semibold text-slate-900 tabular-nums">
+            <span className="text-3xl font-semibold text-ink-900 tabular-nums">
               {sent}
-              <span className="text-lg text-slate-400">/{goal}</span>
+              <span className="text-lg text-ink-400">/{goal}</span>
             </span>
-            <span className="text-xs text-slate-500">{Math.round(progress * 100)}% done</span>
+            <span className="text-xs text-ink-500">{Math.round(progress * 100)}% done</span>
           </div>
         </div>
-        <p className="flex items-center gap-1.5 text-sm text-slate-600">
+        <p className="flex items-center gap-1.5 text-sm text-ink-600">
           <Target className="size-4 text-brand-600" aria-hidden="true" />
           {remaining === 0 ? 'Goal reached — great work!' : `${remaining} more to hit this week's goal`}
         </p>

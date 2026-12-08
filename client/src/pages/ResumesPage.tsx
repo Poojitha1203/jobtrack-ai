@@ -158,7 +158,7 @@ export function ResumesPage() {
       >
         <div className="px-6 py-5">
           {textOf?.extractedText ? (
-            <pre className="max-h-[60vh] overflow-auto rounded-lg bg-slate-50 p-4 font-sans text-sm leading-relaxed whitespace-pre-wrap text-slate-700">
+            <pre className="max-h-[60vh] overflow-auto rounded-lg bg-ink-50 p-4 font-sans text-sm leading-relaxed whitespace-pre-wrap text-ink-700">
               {textOf.extractedText}
             </pre>
           ) : (
@@ -190,7 +190,7 @@ export function ResumesPage() {
         message={
           toDelete && (
             <>
-              <strong className="text-slate-900">{toDelete.title}</strong> will be permanently deleted.
+              <strong className="text-ink-900">{toDelete.title}</strong> will be permanently deleted.
               {toDelete.applicationCount > 0 &&
                 ` ${toDelete.applicationCount} application${toDelete.applicationCount === 1 ? '' : 's'} will keep their details but no longer link to it.`}
             </>

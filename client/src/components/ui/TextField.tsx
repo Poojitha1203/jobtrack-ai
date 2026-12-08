@@ -22,7 +22,7 @@ export function TextField({ label, error, hint, endAdornment, id, className, ...
 
   return (
     <div className={className}>
-      <label htmlFor={inputId} className="block text-sm font-medium text-slate-700">
+      <label htmlFor={inputId} className="block text-sm font-medium text-ink-700">
         {label}
       </label>
       <div className="relative mt-1.5">
@@ -36,7 +36,7 @@ export function TextField({ label, error, hint, endAdornment, id, className, ...
         {endAdornment && <div className="absolute inset-y-0 right-0 flex items-center pr-1.5">{endAdornment}</div>}
       </div>
       {message && (
-        <p id={messageId} className={cn('mt-1.5 text-xs', error ? 'text-rose-600' : 'text-slate-500')}>
+        <p id={messageId} className={cn('mt-1.5 text-xs', error ? 'text-rose-600' : 'text-ink-500')}>
           {message}
         </p>
       )}

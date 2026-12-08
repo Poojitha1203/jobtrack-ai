@@ -19,7 +19,7 @@ function ScoreRing({ score, level }: { score: number; level: MatchLevel }) {
   return (
     <div className="relative size-36 shrink-0" role="img" aria-label={`Match score ${score} percent, ${LEVELS[level].label}`}>
       <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden="true">
-        <circle cx="60" cy="60" r={RADIUS} fill="none" strokeWidth="10" className="stroke-slate-100" />
+        <circle cx="60" cy="60" r={RADIUS} fill="none" strokeWidth="10" className="stroke-ink-100" />
         <circle
           cx="60"
           cy="60"
@@ -33,7 +33,7 @@ function ScoreRing({ score, level }: { score: number; level: MatchLevel }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-3xl font-semibold text-slate-900 tabular-nums">{score}%</span>
+        <span className="text-3xl font-semibold text-ink-900 tabular-nums">{score}%</span>
         <span className={cn('text-xs font-medium', LEVELS[level].text)}>{LEVELS[level].label}</span>
       </div>
     </div>
@@ -87,7 +87,7 @@ export function MatchResults({ result }: { result: JobMatchResult }) {
         <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
           <ScoreRing score={result.score} level={result.level} />
           <div className="min-w-0 flex-1 space-y-3 text-center sm:text-left">
-            <p className="text-lg font-semibold text-slate-900">
+            <p className="text-lg font-semibold text-ink-900">
               You have {result.matched.length} of {jobSkillCount} skills this job mentions
             </p>
             <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
@@ -95,7 +95,7 @@ export function MatchResults({ result }: { result: JobMatchResult }) {
               <Badge tone="warning">{result.missing.filter((s) => s.importance === 'preferred').length} nice-to-have missing</Badge>
               {result.experience && <Badge tone="neutral">Asks for {result.experience}</Badge>}
             </div>
-            <p className="flex items-start gap-1.5 text-left text-xs leading-relaxed text-slate-500">
+            <p className="flex items-start gap-1.5 text-left text-xs leading-relaxed text-ink-500">
               <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
               Approximate, rule-based score — not an AI prediction. It compares skills from a catalog of {result.catalogSize}{' '}
               found in the job description with your resume and saved skills. Required skills count three times more than
@@ -116,13 +116,13 @@ export function MatchResults({ result }: { result: JobMatchResult }) {
         <Card>
           <CardHeader title="Matching skills" description="Found in the job and in your resume or saved skills" />
           <div className="p-5">
-            {result.matched.length ? <SkillChips skills={result.matched} variant="have" /> : <p className="text-sm text-slate-500">None yet.</p>}
+            {result.matched.length ? <SkillChips skills={result.matched} variant="have" /> : <p className="text-sm text-ink-500">None yet.</p>}
           </div>
         </Card>
         <Card>
           <CardHeader title="Missing skills" description="Mentioned in the job but not found for you" />
           <div className="p-5">
-            {result.missing.length ? <SkillChips skills={result.missing} variant="missing" /> : <p className="text-sm text-slate-500">Nothing missing 🎉</p>}
+            {result.missing.length ? <SkillChips skills={result.missing} variant="missing" /> : <p className="text-sm text-ink-500">Nothing missing 🎉</p>}
           </div>
         </Card>
       </div>
@@ -130,20 +130,20 @@ export function MatchResults({ result }: { result: JobMatchResult }) {
       {result.recommended.length > 0 && (
         <Card>
           <CardHeader title="Recommended to learn next" description="Missing skills ranked by how much they matter for this job" />
-          <ol className="divide-y divide-slate-100">
+          <ol className="divide-y divide-ink-100">
             {result.recommended.map((s, i) => (
               <li key={s.name} className="flex items-center gap-4 px-5 py-3">
                 <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-sm font-semibold text-brand-700">
                   {i + 1}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-slate-900">{s.name}</p>
-                  <p className="text-xs text-slate-500">{s.category}</p>
+                  <p className="text-sm font-medium text-ink-900">{s.name}</p>
+                  <p className="text-xs text-ink-500">{s.category}</p>
                 </div>
                 <Badge tone={s.importance === 'required' ? 'danger' : 'warning'}>
                   {s.importance === 'required' ? 'Required' : 'Nice to have'}
                 </Badge>
-                <span className="hidden w-24 text-right text-xs text-slate-500 sm:block">mentioned {s.mentions}×</span>
+                <span className="hidden w-24 text-right text-xs text-ink-500 sm:block">mentioned {s.mentions}×</span>
               </li>
             ))}
           </ol>
@@ -155,23 +155,23 @@ export function MatchResults({ result }: { result: JobMatchResult }) {
           <CardHeader title="Keyword analysis" description="Other frequent words in the job description" />
           {result.keywords.length ? (
             <table className="mt-4 w-full text-left text-sm">
-              <thead className="border-y border-slate-100 bg-slate-50 text-xs text-slate-500">
+              <thead className="border-y border-ink-100 bg-ink-50 text-xs text-ink-500">
                 <tr>
                   <th scope="col" className="px-5 py-2 font-medium">Keyword</th>
                   <th scope="col" className="px-5 py-2 text-right font-medium">Mentions</th>
                   <th scope="col" className="px-5 py-2 text-right font-medium">In your resume</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-ink-100">
                 {result.keywords.map((k) => (
                   <tr key={k.term}>
-                    <td className="px-5 py-2 text-slate-900">{k.term}</td>
-                    <td className="px-5 py-2 text-right text-slate-600 tabular-nums">{k.count}</td>
+                    <td className="px-5 py-2 text-ink-900">{k.term}</td>
+                    <td className="px-5 py-2 text-right text-ink-600 tabular-nums">{k.count}</td>
                     <td className="px-5 py-2 text-right">
                       {k.inResume ? (
                         <Check className="ml-auto size-4 text-emerald-600" aria-label="Yes" />
                       ) : (
-                        <X className="ml-auto size-4 text-slate-300" aria-label="No" />
+                        <X className="ml-auto size-4 text-ink-300" aria-label="No" />
                       )}
                     </td>
                   </tr>
@@ -179,7 +179,7 @@ export function MatchResults({ result }: { result: JobMatchResult }) {
               </tbody>
             </table>
           ) : (
-            <p className="p-5 text-sm text-slate-500">No other notable keywords.</p>
+            <p className="p-5 text-sm text-ink-500">No other notable keywords.</p>
           )}
         </Card>
         <Card>
@@ -194,7 +194,7 @@ export function MatchResults({ result }: { result: JobMatchResult }) {
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-slate-500">None found.</p>
+              <p className="text-sm text-ink-500">None found.</p>
             )}
           </div>
         </Card>

@@ -16,23 +16,23 @@ export function KanbanCardContent({ application, overlay = false }: { applicatio
   return (
     <div
       className={cn(
-        'rounded-lg border border-slate-200 bg-white p-3 shadow-sm',
+        'rounded-lg border border-ink-200 bg-surface p-3 shadow-sm',
         overlay && 'rotate-2 cursor-grabbing shadow-lg ring-2 ring-brand-500/40',
       )}
     >
-      <p className="line-clamp-2 text-sm font-medium text-slate-900">{application.jobTitle}</p>
-      <p className="mt-0.5 truncate text-sm text-slate-500">{application.company.name}</p>
+      <p className="line-clamp-2 text-sm font-medium text-ink-900">{application.jobTitle}</p>
+      <p className="mt-0.5 truncate text-sm text-ink-500">{application.company.name}</p>
       {place && (
-        <p className="mt-2 flex items-center gap-1 truncate text-xs text-slate-500">
-          <MapPin className="size-3.5 shrink-0 text-slate-400" aria-hidden="true" /> {place}
+        <p className="mt-2 flex items-center gap-1 truncate text-xs text-ink-500">
+          <MapPin className="size-3.5 shrink-0 text-ink-400" aria-hidden="true" /> {place}
         </p>
       )}
-      <div className="mt-2 flex items-center justify-between gap-2 text-xs text-slate-500">
+      <div className="mt-2 flex items-center justify-between gap-2 text-xs text-ink-500">
         <span className="flex items-center gap-1">
-          <CalendarDays className="size-3.5 text-slate-400" aria-hidden="true" />
+          <CalendarDays className="size-3.5 text-ink-400" aria-hidden="true" />
           {formatDateOnly(application.appliedAt, 'Not applied')}
         </span>
-        {salary && <span className="truncate font-medium text-slate-600">{salary}</span>}
+        {salary && <span className="truncate font-medium text-ink-600">{salary}</span>}
       </div>
     </div>
   );

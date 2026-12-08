@@ -148,7 +148,7 @@ export function DashboardPage() {
           value={metrics.byStatus.interview}
           hint={upcoming.data ? `${upcoming.data.length}${upcoming.data.length === 4 ? '+' : ''} scheduled ahead` : 'Applications at the interview stage'}
           icon={MessagesSquare}
-          accent="violet"
+          accent="fuchsia"
         />
         <StatCard
           label="Offers"

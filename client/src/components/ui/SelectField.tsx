@@ -18,7 +18,7 @@ export function SelectField({ label, error, hint, hideLabel, id, className, chil
 
   return (
     <div className={className}>
-      <label htmlFor={selectId} className={cn('block text-sm font-medium text-slate-700', hideLabel && 'sr-only')}>
+      <label htmlFor={selectId} className={cn('block text-sm font-medium text-ink-700', hideLabel && 'sr-only')}>
         {label}
       </label>
       <select
@@ -31,7 +31,7 @@ export function SelectField({ label, error, hint, hideLabel, id, className, chil
         {children}
       </select>
       {message && (
-        <p id={messageId} className={cn('mt-1.5 text-xs', error ? 'text-rose-600' : 'text-slate-500')}>
+        <p id={messageId} className={cn('mt-1.5 text-xs', error ? 'text-rose-600' : 'text-ink-500')}>
           {message}
         </p>
       )}

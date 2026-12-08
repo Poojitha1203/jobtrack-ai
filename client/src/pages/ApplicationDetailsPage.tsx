@@ -29,8 +29,8 @@ import { APPLICATION_STATUSES, type ApplicationStatus } from '../types/applicati
 function DetailRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex justify-between gap-4 py-2.5 text-sm">
-      <dt className="text-slate-500">{label}</dt>
-      <dd className="min-w-0 text-right font-medium break-words text-slate-900">{children}</dd>
+      <dt className="text-ink-500">{label}</dt>
+      <dd className="min-w-0 text-right font-medium break-words text-ink-900">{children}</dd>
     </div>
   );
 }
@@ -49,7 +49,7 @@ function DetailsSkeleton() {
 }
 
 const backLink = (
-  <Link to="/applications" className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900">
+  <Link to="/applications" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-500 hover:text-ink-900">
     <ArrowLeft className="size-4" aria-hidden="true" /> All applications
   </Link>
 );
@@ -137,17 +137,17 @@ export function ApplicationDetailsPage() {
       <Card className="p-5 sm:p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0">
-            <h1 className="text-2xl font-semibold tracking-tight break-words text-slate-900">{app.jobTitle}</h1>
-            <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
+            <h1 className="text-2xl font-semibold tracking-tight break-words text-ink-900">{app.jobTitle}</h1>
+            <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-600">
               <span className="inline-flex items-center gap-1.5">
-                <Building2 className="size-4 text-slate-400" aria-hidden="true" />
+                <Building2 className="size-4 text-ink-400" aria-hidden="true" />
                 <Link to={`/companies/${app.company.id}`} className="hover:text-brand-700 hover:underline">
                   {app.company.name}
                 </Link>
               </span>
               {app.location && (
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="size-4 text-slate-400" aria-hidden="true" /> {app.location}
+                  <MapPin className="size-4 text-ink-400" aria-hidden="true" /> {app.location}
                 </span>
               )}
             </p>
@@ -200,7 +200,7 @@ export function ApplicationDetailsPage() {
             <div className="p-5">
               {interviews.error && <Alert tone="error">{interviews.error.message}</Alert>}
               {!interviews.data && !interviews.error && <Skeleton className="h-16 w-full" />}
-              {interviews.data?.length === 0 && <p className="text-sm text-slate-500">No interviews scheduled for this application.</p>}
+              {interviews.data?.length === 0 && <p className="text-sm text-ink-500">No interviews scheduled for this application.</p>}
               {interviews.data && interviews.data.length > 0 && (
                 <InterviewList
                   interviews={interviews.data}
@@ -215,9 +215,9 @@ export function ApplicationDetailsPage() {
             <CardHeader title="Job description" />
             <div className="p-5">
               {app.jobDescription ? (
-                <p className="text-sm leading-relaxed whitespace-pre-wrap text-slate-700">{app.jobDescription}</p>
+                <p className="text-sm leading-relaxed whitespace-pre-wrap text-ink-700">{app.jobDescription}</p>
               ) : (
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-ink-500">
                   No description saved. <button type="button" onClick={() => setEditing(true)} className="font-medium text-brand-600 hover:text-brand-700">Paste one in</button> to use it with the Job Match analyzer later.
                 </p>
               )}
@@ -227,9 +227,9 @@ export function ApplicationDetailsPage() {
             <CardHeader title="Notes" />
             <div className="p-5">
               {app.notes ? (
-                <p className="text-sm leading-relaxed whitespace-pre-wrap text-slate-700">{app.notes}</p>
+                <p className="text-sm leading-relaxed whitespace-pre-wrap text-ink-700">{app.notes}</p>
               ) : (
-                <p className="text-sm text-slate-500">No notes yet.</p>
+                <p className="text-sm text-ink-500">No notes yet.</p>
               )}
             </div>
           </Card>
@@ -237,7 +237,7 @@ export function ApplicationDetailsPage() {
 
         <Card className="self-start">
           <CardHeader title="Details" />
-          <dl className="divide-y divide-slate-100 px-5 pt-2 pb-3">
+          <dl className="divide-y divide-ink-100 px-5 pt-2 pb-3">
             <DetailRow label="Applied">{formatDateOnly(app.appliedAt, 'Not yet')}</DetailRow>
             <DetailRow label="Job type">{app.jobType ? JOB_TYPE_LABELS[app.jobType] : '—'}</DetailRow>
             <DetailRow label="Work mode">{app.workMode ? WORK_MODE_LABELS[app.workMode] : '—'}</DetailRow>
@@ -284,7 +284,7 @@ export function ApplicationDetailsPage() {
         title="Delete application?"
         message={
           <>
-            <strong className="text-slate-900">{app.jobTitle}</strong> at {app.company.name} will be permanently deleted,
+            <strong className="text-ink-900">{app.jobTitle}</strong> at {app.company.name} will be permanently deleted,
             along with its interviews and reminders. This can&apos;t be undone.
           </>
         }

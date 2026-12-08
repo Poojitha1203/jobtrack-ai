@@ -48,7 +48,7 @@ export function CompaniesPage() {
 
       <div className="relative max-w-md">
         <label htmlFor="company-search" className="sr-only">Search companies</label>
-        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-400" aria-hidden="true" />
         <input
           id="company-search"
           type="search"
