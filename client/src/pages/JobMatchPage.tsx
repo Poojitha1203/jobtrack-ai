@@ -106,7 +106,7 @@ export function JobMatchPage() {
               </SelectField>
             )}
             {resumes.data?.length === 0 && (
-              <p className="-mt-3 text-xs text-slate-500">
+              <p className="-mt-3 text-xs text-ink-500">
                 No uploaded resumes yet — <Link to="/resumes" className="font-medium text-brand-600">upload one</Link> or paste the text.
               </p>
             )}

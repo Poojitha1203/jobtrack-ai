@@ -50,7 +50,7 @@ export function InterviewsPage() {
         actions={scheduleButton}
       />
 
-      <div role="tablist" aria-label="Interview filter" className="inline-flex rounded-lg bg-slate-100 p-1">
+      <div role="tablist" aria-label="Interview filter" className="inline-flex rounded-lg bg-ink-100 p-1">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -60,7 +60,7 @@ export function InterviewsPage() {
             onClick={() => setTab(t.id)}
             className={cn(
               'rounded-md px-4 py-1.5 text-sm font-medium transition',
-              tab === t.id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700',
+              tab === t.id ? 'bg-surface text-ink-900 shadow-sm' : 'text-ink-500 hover:text-ink-700',
             )}
           >
             {t.label}

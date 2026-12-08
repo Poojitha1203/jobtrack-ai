@@ -29,9 +29,9 @@ const RANGES: { value: AnalyticsRange; label: string }[] = [
 function Kpi({ label, value, hint }: { label: string; value: string; hint: string }) {
   return (
     <Card className="p-4">
-      <p className="text-xs font-medium text-slate-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold text-slate-900">{value}</p>
-      <p className="mt-0.5 text-xs text-slate-500">{hint}</p>
+      <p className="text-xs font-medium text-ink-500">{label}</p>
+      <p className="mt-1 text-2xl font-semibold text-ink-900">{value}</p>
+      <p className="mt-0.5 text-xs text-ink-500">{hint}</p>
     </Card>
   );
 }
@@ -45,7 +45,7 @@ export function AnalyticsPage() {
   const { data, error, loading, reload } = useAsyncData(() => getAnalytics(range), `analytics:${range}`);
 
   const filters = (
-    <div role="group" aria-label="Time range" className="inline-flex rounded-lg bg-slate-100 p-1">
+    <div role="group" aria-label="Time range" className="inline-flex rounded-lg bg-ink-100 p-1">
       {RANGES.map((r) => (
         <button
           key={r.value}
@@ -54,7 +54,7 @@ export function AnalyticsPage() {
           onClick={() => setRange(r.value)}
           className={cn(
             'rounded-md px-3 py-1.5 text-sm font-medium transition',
-            range === r.value ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700',
+            range === r.value ? 'bg-surface text-ink-900 shadow-sm' : 'text-ink-500 hover:text-ink-700',
           )}
         >
           {r.label}
@@ -214,11 +214,11 @@ export function AnalyticsPage() {
       <Card className="overflow-hidden">
         <CardHeader title="Job source effectiveness" description="Which places to apply actually lead to replies, interviews and offers" />
         {data.sources.length === 0 ? (
-          <p className="p-5 text-sm text-slate-500">No sent applications in this range.</p>
+          <p className="p-5 text-sm text-ink-500">No sent applications in this range.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="mt-4 w-full min-w-[36rem] text-left text-sm">
-              <thead className="border-y border-slate-100 bg-slate-50 text-xs text-slate-500">
+              <thead className="border-y border-ink-100 bg-ink-50 text-xs text-ink-500">
                 <tr>
                   <th scope="col" className="px-5 py-2.5 font-medium">Source</th>
                   <th scope="col" className="px-5 py-2.5 text-right font-medium">Applications</th>
@@ -227,28 +227,28 @@ export function AnalyticsPage() {
                   <th scope="col" className="px-5 py-2.5 text-right font-medium">Offers</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-ink-100">
                 {data.sources.map((s) => (
                   <tr key={s.source}>
-                    <td className={cn('px-5 py-3 font-medium', s.source === 'Not recorded' ? 'text-slate-400' : 'text-slate-900')}>{s.source}</td>
-                    <td className="px-5 py-3 text-right text-slate-700 tabular-nums">{s.applications}</td>
+                    <td className={cn('px-5 py-3 font-medium', s.source === 'Not recorded' ? 'text-ink-400' : 'text-ink-900')}>{s.source}</td>
+                    <td className="px-5 py-3 text-right text-ink-700 tabular-nums">{s.applications}</td>
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
-                          <div className="h-full rounded-full bg-[#2a78d6]" style={{ width: `${s.responseRate}%` }} />
+                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
+                          <div className="h-full rounded-full bg-brand-600" style={{ width: `${s.responseRate}%` }} />
                         </div>
-                        <span className="w-10 text-right text-slate-700 tabular-nums">{s.responseRate}%</span>
+                        <span className="w-10 text-right text-ink-700 tabular-nums">{s.responseRate}%</span>
                       </div>
                     </td>
-                    <td className="px-5 py-3 text-right text-slate-700 tabular-nums">{s.interviews} <span className="text-slate-400">({s.interviewRate}%)</span></td>
-                    <td className="px-5 py-3 text-right text-slate-700 tabular-nums">{s.offers}</td>
+                    <td className="px-5 py-3 text-right text-ink-700 tabular-nums">{s.interviews} <span className="text-ink-400">({s.interviewRate}%)</span></td>
+                    <td className="px-5 py-3 text-right text-ink-700 tabular-nums">{s.offers}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         )}
-        <p className="border-t border-slate-100 px-5 py-3 text-xs text-slate-500">
+        <p className="border-t border-ink-100 px-5 py-3 text-xs text-ink-500">
           Tip: fill in the <strong>Source</strong> field on your applications to make this table more useful.
         </p>
       </Card>

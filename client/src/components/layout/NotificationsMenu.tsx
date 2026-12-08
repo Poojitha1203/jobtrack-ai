@@ -86,26 +86,26 @@ export function NotificationsMenu() {
       {open && (
         <div
           id="notifications-menu"
-          className="absolute right-0 z-30 mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg"
+          className="absolute right-0 z-30 mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-ink-200 bg-surface shadow-lg"
         >
-          <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-            <p className="text-sm font-semibold text-slate-900">Today&apos;s reminders</p>
+          <div className="flex items-center justify-between border-b border-ink-100 px-4 py-3">
+            <p className="text-sm font-semibold text-ink-900">Today&apos;s reminders</p>
             {dueCount > 0 && <span className="text-xs font-medium text-rose-600">{dueCount} due</span>}
           </div>
 
           {reminders.length === 0 ? (
-            <p className="px-4 py-8 text-center text-sm text-slate-500">You&apos;re all caught up 🎉</p>
+            <p className="px-4 py-8 text-center text-sm text-ink-500">You&apos;re all caught up 🎉</p>
           ) : (
-            <ul className="max-h-80 divide-y divide-slate-100 overflow-y-auto">
+            <ul className="max-h-80 divide-y divide-ink-100 overflow-y-auto">
               {reminders.map((r) => {
                 const at = new Date(r.remindAt);
                 const due = at.getTime() <= now;
                 return (
                   <li key={r.id} className="flex items-start gap-3 px-4 py-3">
-                    <span className={cn('mt-1.5 size-2 shrink-0 rounded-full', due ? 'bg-rose-500' : 'bg-slate-300')} aria-hidden="true" />
+                    <span className={cn('mt-1.5 size-2 shrink-0 rounded-full', due ? 'bg-rose-500' : 'bg-ink-300')} aria-hidden="true" />
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium break-words text-slate-900">{r.title}</p>
-                      <p className={cn('text-xs', due ? 'text-rose-600' : 'text-slate-500')}>
+                      <p className="text-sm font-medium break-words text-ink-900">{r.title}</p>
+                      <p className={cn('text-xs', due ? 'text-rose-600' : 'text-ink-500')}>
                         {due ? 'Due' : 'Later'} · {formatRelativeDay(at)} at {formatTime(at)}
                         {r.application && ` · ${r.application.company.name}`}
                       </p>
@@ -127,7 +127,7 @@ export function NotificationsMenu() {
           <Link
             to="/reminders"
             onClick={() => setOpen(false)}
-            className="block border-t border-slate-100 px-4 py-2.5 text-center text-sm font-medium text-brand-600 hover:bg-slate-50"
+            className="block border-t border-ink-100 px-4 py-2.5 text-center text-sm font-medium text-brand-600 hover:bg-ink-50"
           >
             View all reminders
           </Link>

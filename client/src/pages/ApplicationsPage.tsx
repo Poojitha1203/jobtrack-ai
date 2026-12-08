@@ -184,7 +184,7 @@ export function ApplicationsPage() {
         message={
           toDelete && (
             <>
-              <strong className="text-slate-900">{toDelete.jobTitle}</strong> at {toDelete.company.name} will be
+              <strong className="text-ink-900">{toDelete.jobTitle}</strong> at {toDelete.company.name} will be
               permanently deleted, along with its interviews and reminders. This can&apos;t be undone.
             </>
           )

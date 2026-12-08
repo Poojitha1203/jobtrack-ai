@@ -110,7 +110,7 @@ function InterviewForm({ interview, defaults, onClose, onSaved }: Omit<Interview
 
   if (applications.data?.length === 0) {
     return (
-      <div className="space-y-4 p-6 text-sm text-slate-600">
+      <div className="space-y-4 p-6 text-sm text-ink-600">
         <p>Interviews belong to an application. Add the job first, then schedule its interviews.</p>
         <Link to="/applications?new=1" className="font-medium text-brand-600 hover:text-brand-700" onClick={onClose}>
           Add an application →
@@ -135,14 +135,14 @@ function InterviewForm({ interview, defaults, onClose, onSaved }: Omit<Interview
             ))}
           </SelectField>
           {canMoveStage && (
-            <label className="flex items-start gap-2 text-sm text-slate-600 sm:col-span-2">
+            <label className="flex items-start gap-2 text-sm text-ink-600 sm:col-span-2">
               <input
                 type="checkbox"
                 checked={moveToInterviewStage}
                 onChange={(e) => setMoveToInterviewStage(e.target.checked)}
-                className="mt-0.5 size-4 rounded border-slate-300 text-brand-600 focus:ring-brand-600"
+                className="mt-0.5 size-4 rounded border-ink-300 text-brand-600 focus:ring-brand-600"
               />
-              Also move this application to the <strong className="font-medium text-slate-800">Interview</strong> stage
+              Also move this application to the <strong className="font-medium text-ink-800">Interview</strong> stage
             </label>
           )}
           <TextField label="Round *" list="round-options" placeholder="e.g. Technical round 1" maxLength={100} {...bind('round')} />
@@ -175,7 +175,7 @@ function InterviewForm({ interview, defaults, onClose, onSaved }: Omit<Interview
           />
         </div>
 
-        <div className="space-y-4 border-t border-slate-100 pt-5">
+        <div className="space-y-4 border-t border-ink-100 pt-5">
           <TextAreaField
             label="Preparation notes"
             rows={4}

@@ -57,33 +57,33 @@ const PLANS = [
 // Decorative mini-board used as the hero illustration (pure HTML/CSS, no image file).
 const PREVIEW_COLUMNS = [
   { title: 'Applied', dot: 'bg-sky-500', cards: [['Frontend Developer', 'Lumen Labs'], ['React Developer', 'Northwind']] },
-  { title: 'Interview', dot: 'bg-violet-500', cards: [['Software Engineer', 'Vertex Cloud'], ['UI Engineer', 'Quantive']] },
+  { title: 'Interview', dot: 'bg-fuchsia-500', cards: [['Software Engineer', 'Vertex Cloud'], ['UI Engineer', 'Quantive']] },
   { title: 'Offer', dot: 'bg-emerald-500', cards: [['Full Stack Dev', 'Greenleaf']] },
 ];
 
 function HeroPreview() {
   return (
     <div className="relative mx-auto w-full max-w-xl" aria-hidden="true">
-      <div className="absolute -inset-4 -z-10 rounded-3xl bg-linear-to-tr from-brand-200/60 via-violet-200/40 to-sky-200/50 blur-2xl" />
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-brand-900/5">
+      <div className="absolute -inset-4 -z-10 rounded-3xl bg-linear-to-tr from-brand-200/60 via-fuchsia-100/50 to-brand-100/60 blur-2xl" />
+      <div className="rounded-2xl border border-ink-200 bg-surface p-4 shadow-xl shadow-brand-900/5">
         <div className="mb-4 flex items-center gap-1.5">
           <span className="size-2.5 rounded-full bg-rose-300" />
           <span className="size-2.5 rounded-full bg-amber-300" />
           <span className="size-2.5 rounded-full bg-emerald-300" />
-          <span className="ml-3 h-2 w-24 rounded-full bg-slate-100" />
+          <span className="ml-3 h-2 w-24 rounded-full bg-ink-100" />
         </div>
         <div className="grid grid-cols-3 gap-3">
           {PREVIEW_COLUMNS.map((column) => (
-            <div key={column.title} className="rounded-xl bg-slate-50 p-2.5">
-              <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-slate-600">
+            <div key={column.title} className="rounded-xl bg-ink-50 p-2.5">
+              <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-ink-600">
                 <span className={cn('size-2 rounded-full', column.dot)} />
                 {column.title}
               </p>
               <div className="space-y-2">
                 {column.cards.map(([role, company]) => (
-                  <div key={role} className="rounded-lg border border-slate-200 bg-white p-2 shadow-sm">
-                    <p className="truncate text-[11px] font-medium text-slate-800">{role}</p>
-                    <p className="truncate text-[10px] text-slate-400">{company}</p>
+                  <div key={role} className="rounded-lg border border-ink-200 bg-surface p-2 shadow-sm">
+                    <p className="truncate text-[11px] font-medium text-ink-800">{role}</p>
+                    <p className="truncate text-[10px] text-ink-400">{company}</p>
                   </div>
                 ))}
               </div>
@@ -96,9 +96,9 @@ function HeroPreview() {
             ['Interviews', '7'],
             ['Match score', '84%'],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-lg border border-slate-100 px-2.5 py-2">
-              <p className="truncate text-[10px] text-slate-400">{label}</p>
-              <p className="text-sm font-semibold text-slate-900">{value}</p>
+            <div key={label} className="rounded-lg border border-ink-100 px-2.5 py-2">
+              <p className="truncate text-[10px] text-ink-400">{label}</p>
+              <p className="text-sm font-semibold text-ink-900">{value}</p>
             </div>
           ))}
         </div>
@@ -112,17 +112,17 @@ export function LandingPage() {
   const { session } = useAuth();
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-surface">
       {/* Header */}
-      <header className="sticky top-0 z-20 border-b border-slate-100 bg-white/85 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-ink-100 bg-surface/85 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
           <Link to="/" aria-label="JobTrack AI home">
             <Logo />
           </Link>
-          <nav className="hidden items-center gap-6 text-sm text-slate-600 md:flex" aria-label="Sections">
-            <a href="#features" className="hover:text-slate-900">Features</a>
-            <a href="#how-it-works" className="hover:text-slate-900">How it works</a>
-            <a href="#pricing" className="hover:text-slate-900">Pricing</a>
+          <nav className="hidden items-center gap-6 text-sm text-ink-600 md:flex" aria-label="Sections">
+            <a href="#features" className="hover:text-ink-900">Features</a>
+            <a href="#how-it-works" className="hover:text-ink-900">How it works</a>
+            <a href="#pricing" className="hover:text-ink-900">Pricing</a>
           </nav>
           <div className="ml-auto flex items-center gap-2">
             {session ? (
@@ -150,10 +150,10 @@ export function LandingPage() {
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-2 lg:pt-24">
             <div>
               <Badge tone="brand">Free & open source</Badge>
-              <h1 className="mt-5 text-4xl font-bold tracking-tight text-balance text-slate-900 sm:text-5xl">
+              <h1 className="mt-5 text-4xl font-bold tracking-tight text-balance text-ink-900 sm:text-5xl">
                 Your whole job search, <span className="text-brand-600">organised in one place.</span>
               </h1>
-              <p className="mt-5 max-w-lg text-lg text-pretty text-slate-600">
+              <p className="mt-5 max-w-lg text-lg text-pretty text-ink-600">
                 Track every application, prepare for interviews, close skill gaps and see what's
                 working — without juggling spreadsheets, bookmarks and sticky notes.
               </p>
@@ -165,7 +165,7 @@ export function LandingPage() {
                   Log in
                 </Link>
               </div>
-              <p className="mt-6 flex items-center gap-2 text-sm text-slate-500">
+              <p className="mt-6 flex items-center gap-2 text-sm text-ink-500">
                 <ShieldCheck className="size-4 text-emerald-600" aria-hidden="true" />
                 Your data stays private — protected by row-level security.
               </p>
@@ -175,26 +175,26 @@ export function LandingPage() {
         </section>
 
         {/* Features */}
-        <section id="features" className="scroll-mt-16 border-t border-slate-100 bg-slate-50 py-20">
+        <section id="features" className="scroll-mt-16 border-t border-ink-100 bg-ink-50 py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-2xl">
               <p className="text-sm font-semibold text-brand-600">Features</p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink-900">
                 Everything between "found a job post" and "accepted the offer"
               </h2>
             </div>
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {FEATURES.map(({ icon: Icon, title, text }) => (
-                <div key={title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div key={title} className="rounded-xl border border-ink-200 bg-surface p-6 shadow-sm">
                   <span className="flex size-10 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-4 font-semibold text-slate-900">{title}</h3>
-                  <p className="mt-2 text-sm text-slate-600">{text}</p>
+                  <h3 className="mt-4 font-semibold text-ink-900">{title}</h3>
+                  <p className="mt-2 text-sm text-ink-600">{text}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-6 text-xs text-slate-500">
+            <p className="mt-6 text-xs text-ink-500">
               Match scores are approximate and rule-based (keyword and skill comparison), not AI predictions.
             </p>
           </div>
@@ -204,15 +204,15 @@ export function LandingPage() {
         <section id="how-it-works" className="scroll-mt-16 py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <p className="text-sm font-semibold text-brand-600">How it works</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Three steps to a calmer job search</h2>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink-900">Three steps to a calmer job search</h2>
             <ol className="mt-12 grid gap-8 md:grid-cols-3">
               {STEPS.map((step, index) => (
                 <li key={step.title} className="relative">
                   <span className="flex size-10 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white">
                     {index + 1}
                   </span>
-                  <h3 className="mt-4 font-semibold text-slate-900">{step.title}</h3>
-                  <p className="mt-2 text-sm text-slate-600">{step.text}</p>
+                  <h3 className="mt-4 font-semibold text-ink-900">{step.title}</h3>
+                  <p className="mt-2 text-sm text-ink-600">{step.text}</p>
                 </li>
               ))}
             </ol>
@@ -220,12 +220,12 @@ export function LandingPage() {
         </section>
 
         {/* Pricing */}
-        <section id="pricing" className="scroll-mt-16 border-t border-slate-100 bg-slate-50 py-20">
+        <section id="pricing" className="scroll-mt-16 border-t border-ink-100 bg-ink-50 py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-sm font-semibold text-brand-600">Pricing</p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Start free, upgrade when you need more</h2>
-              <p className="mt-3 text-sm text-slate-500">
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink-900">Start free, upgrade when you need more</h2>
+              <p className="mt-3 text-sm text-ink-500">
                 Payments run in Razorpay <strong>test mode</strong> — no real money is ever charged.
               </p>
             </div>
@@ -234,20 +234,20 @@ export function LandingPage() {
                 <div
                   key={plan.name}
                   className={cn(
-                    'flex flex-col rounded-2xl border bg-white p-8 shadow-sm',
-                    plan.highlighted ? 'border-brand-600 ring-1 ring-brand-600' : 'border-slate-200',
+                    'flex flex-col rounded-2xl border bg-surface p-8 shadow-sm',
+                    plan.highlighted ? 'border-brand-600 ring-1 ring-brand-600' : 'border-ink-200',
                   )}
                 >
                   <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-semibold text-slate-900">{plan.name}</h3>
+                    <h3 className="text-lg font-semibold text-ink-900">{plan.name}</h3>
                     {plan.highlighted && <Badge tone="brand">Most popular</Badge>}
                   </div>
-                  <p className="mt-1 text-sm text-slate-500">{plan.blurb}</p>
+                  <p className="mt-1 text-sm text-ink-500">{plan.blurb}</p>
                   <p className="mt-6">
-                    <span className="text-4xl font-bold tracking-tight text-slate-900">{plan.price}</span>
-                    <span className="text-sm text-slate-500"> / month</span>
+                    <span className="text-4xl font-bold tracking-tight text-ink-900">{plan.price}</span>
+                    <span className="text-sm text-ink-500"> / month</span>
                   </p>
-                  <ul className="mt-6 flex-1 space-y-3 text-sm text-slate-700">
+                  <ul className="mt-6 flex-1 space-y-3 text-sm text-ink-700">
                     {plan.features.map((feature) => (
                       <li key={feature} className="flex gap-2">
                         <CircleCheck className="size-5 shrink-0 text-brand-600" aria-hidden="true" />
@@ -295,11 +295,11 @@ export function LandingPage() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-100">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6">
+      <footer className="border-t border-ink-100">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-ink-500 sm:flex-row sm:px-6">
           <Logo />
           <p>© {new Date().getFullYear()} JobTrack AI · Built with React, Express and Supabase</p>
-          <a href={REPO_URL} target="_blank" rel="noreferrer" className="font-medium hover:text-slate-900">
+          <a href={REPO_URL} target="_blank" rel="noreferrer" className="font-medium hover:text-ink-900">
             GitHub
           </a>
         </div>

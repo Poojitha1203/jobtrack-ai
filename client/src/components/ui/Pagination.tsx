@@ -15,10 +15,10 @@ export function Pagination({ page, pageSize, total, onPageChange }: PaginationPr
 
   return (
     <nav className="flex items-center justify-between gap-4" aria-label="Pagination">
-      <p className="text-sm text-slate-500">
-        Showing <span className="font-medium text-slate-700">{first}</span>–
-        <span className="font-medium text-slate-700">{last}</span> of{' '}
-        <span className="font-medium text-slate-700">{total}</span>
+      <p className="text-sm text-ink-500">
+        Showing <span className="font-medium text-ink-700">{first}</span>–
+        <span className="font-medium text-ink-700">{last}</span> of{' '}
+        <span className="font-medium text-ink-700">{total}</span>
       </p>
       {pageCount > 1 && (
         <div className="flex items-center gap-2">
@@ -26,7 +26,7 @@ export function Pagination({ page, pageSize, total, onPageChange }: PaginationPr
             <ChevronLeft className="size-4" aria-hidden="true" />
             <span className="sr-only sm:not-sr-only">Previous</span>
           </Button>
-          <span className="text-sm text-slate-500 tabular-nums">
+          <span className="text-sm text-ink-500 tabular-nums">
             {page} / {pageCount}
           </span>
           <Button variant="secondary" size="sm" onClick={() => onPageChange(page + 1)} disabled={page >= pageCount}>

@@ -82,7 +82,7 @@ export function RegisterPage() {
           title="Confirm your email"
           description={
             <>
-              We sent a confirmation link to <strong className="text-slate-700">{confirmationSentTo}</strong>.
+              We sent a confirmation link to <strong className="text-ink-700">{confirmationSentTo}</strong>.
               Click it to activate your account, then log in.
             </>
           }

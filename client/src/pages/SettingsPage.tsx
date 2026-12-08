@@ -179,7 +179,7 @@ export function SettingsPage() {
         <CardHeader
           title="Profile"
           description={profile ? `Member since ${memberSince.format(new Date(profile.createdAt))}` : undefined}
-          action={profile?.role === 'admin' ? <Badge tone="violet">Admin</Badge> : undefined}
+          action={profile?.role === 'admin' ? <Badge tone="fuchsia">Admin</Badge> : undefined}
         />
         {profileLoading && (
           <div className="grid gap-5 p-5 sm:grid-cols-2">

@@ -41,7 +41,7 @@ export function ApplicationsToolbar({ filters, companies, onChange, onClear }: A
           <label htmlFor="application-search" className="sr-only">
             Search applications
           </label>
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-400" aria-hidden="true" />
           <input
             id="application-search"
             type="search"
@@ -100,7 +100,7 @@ export function ApplicationsToolbar({ filters, companies, onChange, onClear }: A
       {showFilters && (
         <div
           id="advanced-filters"
-          className="grid gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid gap-4 rounded-xl border border-ink-200 bg-surface p-4 sm:grid-cols-2 lg:grid-cols-3"
         >
           <SelectField label="Company" value={filters.company} onChange={(e) => onChange({ company: e.target.value })}>
             <option value="">All companies</option>

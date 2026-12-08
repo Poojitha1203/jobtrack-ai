@@ -23,16 +23,16 @@ export function KanbanColumn({ status, applications, highlighted, isDragActive, 
     <section
       aria-labelledby={headingId}
       className={cn(
-        'flex w-72 shrink-0 snap-start flex-col rounded-xl bg-slate-100 transition-colors',
+        'flex w-72 shrink-0 snap-start flex-col rounded-xl bg-ink-100 transition-colors',
         highlighted && 'bg-brand-50 ring-2 ring-brand-200',
       )}
     >
       <header className="flex items-center gap-2 px-3 pt-3 pb-2">
         <span className={cn('size-2.5 rounded-full', meta.barClass)} aria-hidden="true" />
-        <h2 id={headingId} className="text-sm font-semibold text-slate-700">
+        <h2 id={headingId} className="text-sm font-semibold text-ink-700">
           {meta.label}
         </h2>
-        <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-xs font-medium text-slate-500 tabular-nums">
+        <span className="ml-auto rounded-full bg-surface px-2 py-0.5 text-xs font-medium text-ink-500 tabular-nums">
           {applications.length}
         </span>
       </header>
@@ -43,7 +43,7 @@ export function KanbanColumn({ status, applications, highlighted, isDragActive, 
             <KanbanCard key={app.id} application={app} isDragActive={isDragActive} onOpen={onOpen} />
           ))}
           {applications.length === 0 && (
-            <li className="flex flex-1 items-center justify-center rounded-lg border-2 border-dashed border-slate-200 p-4 text-center text-xs text-slate-400">
+            <li className="flex flex-1 items-center justify-center rounded-lg border-2 border-dashed border-ink-200 p-4 text-center text-xs text-ink-400">
               Drop cards here
             </li>
           )}

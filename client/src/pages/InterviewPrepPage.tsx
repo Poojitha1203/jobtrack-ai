@@ -124,9 +124,9 @@ export function InterviewPrepPage() {
             {recommendations.error && <Alert tone="error">{recommendations.error.message}</Alert>}
             {recommendations.data && (
               <div>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-ink-600">
                   {context
-                    ? <>Recommended for <strong className="text-slate-900">{context.jobTitle}</strong>{context.company && ` at ${context.company}`}:</>
+                    ? <>Recommended for <strong className="text-ink-900">{context.jobTitle}</strong>{context.company && ` at ${context.company}`}:</>
                     : 'Recommended categories:'}
                 </p>
                 <ul className="mt-2 flex flex-wrap gap-2">
@@ -149,15 +149,15 @@ export function InterviewPrepPage() {
           <CardHeader title="Your progress" description={stats ? `${stats.confident} of ${stats.total} confident` : undefined} />
           {stats ? (
             <div className="space-y-4 p-5">
-              <div className="flex h-3 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+              <div className="flex h-3 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
                 <div className="bg-emerald-500" style={{ width: `${(stats.confident / stats.total) * 100}%` }} />
                 <div className="bg-sky-400" style={{ width: `${(stats.practicing / stats.total) * 100}%` }} />
               </div>
               <dl className="grid grid-cols-3 gap-2 text-center text-xs">
-                {([['Confident', stats.confident, 'text-emerald-700'], ['Practicing', stats.practicing, 'text-sky-700'], ['Not started', stats.notStarted, 'text-slate-600']] as const).map(
+                {([['Confident', stats.confident, 'text-emerald-700'], ['Practicing', stats.practicing, 'text-sky-700'], ['Not started', stats.notStarted, 'text-ink-600']] as const).map(
                   ([label, value, color]) => (
-                    <div key={label} className="rounded-lg bg-slate-50 py-2">
-                      <dt className="text-slate-500">{label}</dt>
+                    <div key={label} className="rounded-lg bg-ink-50 py-2">
+                      <dt className="text-ink-500">{label}</dt>
                       <dd className={cn('text-lg font-semibold tabular-nums', color)}>{value}</dd>
                     </div>
                   ),
@@ -184,7 +184,7 @@ export function InterviewPrepPage() {
                   'rounded-full px-3 py-1.5 text-sm font-medium ring-1 transition ring-inset',
                   categoryFilter === c
                     ? 'bg-brand-600 text-white ring-brand-600'
-                    : 'bg-white text-slate-600 ring-slate-200 hover:bg-slate-50',
+                    : 'bg-surface text-ink-600 ring-ink-200 hover:bg-ink-50',
                 )}
               >
                 {c === 'recommended' ? 'Recommended' : c === 'all' ? 'All' : CATEGORY_LABELS[c]}
@@ -197,7 +197,7 @@ export function InterviewPrepPage() {
         <div className="grid gap-3 sm:grid-cols-[1fr_10rem_10rem]">
           <div className="relative">
             <label htmlFor="question-search" className="sr-only">Search questions</label>
-            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-400" aria-hidden="true" />
             <input
               id="question-search"
               type="search"

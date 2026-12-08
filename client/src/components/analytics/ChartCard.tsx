@@ -18,7 +18,7 @@ export function ChartCard({ title, description, empty, table, children, classNam
       <CardHeader title={title} description={description} />
       <div className="px-3 pt-4 pb-2 sm:px-5">
         {empty ? (
-          <p className="flex h-56 items-center justify-center rounded-lg bg-slate-50 px-4 text-center text-sm text-slate-500">
+          <p className="flex h-56 items-center justify-center rounded-lg bg-ink-50 px-4 text-center text-sm text-ink-500">
             {empty}
           </p>
         ) : (
@@ -26,8 +26,8 @@ export function ChartCard({ title, description, empty, table, children, classNam
         )}
       </div>
       {!empty && (
-        <details className="border-t border-slate-100 px-5 py-3 text-sm">
-          <summary className="cursor-pointer text-slate-500 hover:text-slate-700">Show data as a table</summary>
+        <details className="border-t border-ink-100 px-5 py-3 text-sm">
+          <summary className="cursor-pointer text-ink-500 hover:text-ink-700">Show data as a table</summary>
           <div className="mt-3 overflow-x-auto">{table}</div>
         </details>
       )}
@@ -38,7 +38,7 @@ export function ChartCard({ title, description, empty, table, children, classNam
 export function DataTable({ columns, rows }: { columns: string[]; rows: (string | number)[][] }) {
   return (
     <table className="w-full text-left text-sm">
-      <thead className="text-xs text-slate-500">
+      <thead className="text-xs text-ink-500">
         <tr>
           {columns.map((c, i) => (
             <th key={c} scope="col" className={i === 0 ? 'py-1 pr-4 font-medium' : 'py-1 pl-4 text-right font-medium'}>
@@ -47,7 +47,7 @@ export function DataTable({ columns, rows }: { columns: string[]; rows: (string 
           ))}
         </tr>
       </thead>
-      <tbody className="divide-y divide-slate-100 text-slate-700">
+      <tbody className="divide-y divide-ink-100 text-ink-700">
         {rows.map((row) => (
           <tr key={String(row[0])}>
             {row.map((cell, i) => (

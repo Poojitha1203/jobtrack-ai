@@ -22,7 +22,7 @@ import { displayDomain } from '../lib/companyForm.ts';
 import { formatDateOnly } from '../lib/format.ts';
 
 const backLink = (
-  <Link to="/companies" className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900">
+  <Link to="/companies" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-500 hover:text-ink-900">
     <ArrowLeft className="size-4" aria-hidden="true" /> All companies
   </Link>
 );
@@ -108,12 +108,12 @@ export function CompanyDetailsPage() {
           <div className="flex min-w-0 items-start gap-4">
             <CompanyAvatar name={company.name} size="lg" />
             <div className="min-w-0">
-              <h1 className="text-2xl font-semibold tracking-tight break-words text-slate-900">{company.name}</h1>
-              <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
+              <h1 className="text-2xl font-semibold tracking-tight break-words text-ink-900">{company.name}</h1>
+              <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-600">
                 {company.industry && <span>{company.industry}</span>}
                 {company.location && (
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="size-4 text-slate-400" aria-hidden="true" /> {company.location}
+                    <MapPin className="size-4 text-ink-400" aria-hidden="true" /> {company.location}
                   </span>
                 )}
                 {company.website && (
@@ -171,14 +171,14 @@ export function CompanyDetailsPage() {
             />
           )}
           {apps.data && apps.data.items.length > 0 && (
-            <ul className="mt-4 divide-y divide-slate-100 border-t border-slate-100">
+            <ul className="mt-4 divide-y divide-ink-100 border-t border-ink-100">
               {apps.data.items.map((app) => (
-                <li key={app.id} className="flex items-center gap-4 px-5 py-3 hover:bg-slate-50/70">
+                <li key={app.id} className="flex items-center gap-4 px-5 py-3 hover:bg-ink-50/70">
                   <div className="min-w-0 flex-1">
-                    <Link to={`/applications/${app.id}`} className="block truncate text-sm font-medium text-slate-900 hover:text-brand-700">
+                    <Link to={`/applications/${app.id}`} className="block truncate text-sm font-medium text-ink-900 hover:text-brand-700">
                       {app.jobTitle}
                     </Link>
-                    <p className="text-xs text-slate-500">Applied {formatDateOnly(app.appliedAt, '—')}</p>
+                    <p className="text-xs text-ink-500">Applied {formatDateOnly(app.appliedAt, '—')}</p>
                   </div>
                   <StatusBadge status={app.status} />
                 </li>
@@ -193,7 +193,7 @@ export function CompanyDetailsPage() {
             <div className="p-5 text-sm">
               {company.contactName || company.contactEmail ? (
                 <div className="space-y-1">
-                  {company.contactName && <p className="font-medium text-slate-900">{company.contactName}</p>}
+                  {company.contactName && <p className="font-medium text-ink-900">{company.contactName}</p>}
                   {company.contactEmail && (
                     <a href={`mailto:${company.contactEmail}`} className="inline-flex items-center gap-1.5 break-all text-brand-600 hover:text-brand-700">
                       <Mail className="size-4 shrink-0" aria-hidden="true" /> {company.contactEmail}
@@ -201,7 +201,7 @@ export function CompanyDetailsPage() {
                   )}
                 </div>
               ) : (
-                <p className="text-slate-500">No contact saved.</p>
+                <p className="text-ink-500">No contact saved.</p>
               )}
             </div>
           </Card>
@@ -209,9 +209,9 @@ export function CompanyDetailsPage() {
             <CardHeader title="Notes" />
             <div className="p-5">
               {company.notes ? (
-                <p className="text-sm leading-relaxed whitespace-pre-wrap text-slate-700">{company.notes}</p>
+                <p className="text-sm leading-relaxed whitespace-pre-wrap text-ink-700">{company.notes}</p>
               ) : (
-                <p className="text-sm text-slate-500">No notes yet.</p>
+                <p className="text-sm text-ink-500">No notes yet.</p>
               )}
             </div>
           </Card>
@@ -244,7 +244,7 @@ export function CompanyDetailsPage() {
       <ConfirmDialog
         open={confirmingDelete}
         title="Delete company?"
-        message={<><strong className="text-slate-900">{company.name}</strong> and its contact details and notes will be permanently deleted.</>}
+        message={<><strong className="text-ink-900">{company.name}</strong> and its contact details and notes will be permanently deleted.</>}
         loading={deleting}
         onConfirm={() => void confirmDelete()}
         onCancel={() => setConfirmingDelete(false)}

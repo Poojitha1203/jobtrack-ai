@@ -27,7 +27,7 @@ export function ActivityChart({ weeks }: { weeks: WeekBucket[] }) {
           const isCurrent = index === weeks.length - 1;
           return (
             <div key={week.weekStart.toISOString()} className="flex min-w-0 flex-1 flex-col items-center gap-2">
-              <span className="text-xs font-medium text-slate-600 tabular-nums">{week.count}</span>
+              <span className="text-xs font-medium text-ink-600 tabular-nums">{week.count}</span>
               <div className="flex h-40 w-full items-end">
                 <div
                   className={cn(
@@ -38,7 +38,7 @@ export function ActivityChart({ weeks }: { weeks: WeekBucket[] }) {
                   style={{ height: `${Math.max(4, (week.count / max) * 100)}%` }}
                 />
               </div>
-              <span className="w-full truncate text-center text-[11px] text-slate-400">
+              <span className="w-full truncate text-center text-[11px] text-ink-400">
                 {isCurrent ? 'This wk' : formatShortDate(week.weekStart)}
               </span>
             </div>

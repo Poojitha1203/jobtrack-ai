@@ -23,7 +23,7 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
   return (
     <Modal open={open} onClose={loading ? () => {} : onCancel} title={title} size="sm">
-      <div className="px-6 py-5 text-sm text-slate-600">{message}</div>
+      <div className="px-6 py-5 text-sm text-ink-600">{message}</div>
       <ModalFooter>
         <Button variant="secondary" onClick={onCancel} disabled={loading}>
           Cancel

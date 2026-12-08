@@ -25,7 +25,7 @@ export function AppLayout() {
         {/* Lets keyboard users jump past the navigation. Visible only when focused. */}
         <a
           href="#main-content"
-          className="sr-only z-50 rounded-md bg-white px-3 py-2 text-sm font-medium shadow focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-50 rounded-md bg-surface px-3 py-2 text-sm font-medium shadow focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Skip to content
         </a>

@@ -17,7 +17,7 @@ export function PipelineCard({ metrics }: { metrics: DashboardMetrics }) {
     <Card>
       <CardHeader title="Pipeline" description={`${metrics.total} applications by current stage`} />
       <div className="px-5 pt-5 pb-5">
-        <div className="flex h-3 w-full overflow-hidden rounded-full bg-slate-100">
+        <div className="flex h-3 w-full overflow-hidden rounded-full bg-ink-100">
           {APPLICATION_STATUSES.map((status) =>
             metrics.byStatus[status] > 0 ? (
               <div
@@ -34,20 +34,20 @@ export function PipelineCard({ metrics }: { metrics: DashboardMetrics }) {
           {APPLICATION_STATUSES.map((status) => (
             <li key={status} className="flex items-center gap-2">
               <span className={cn('size-2.5 shrink-0 rounded-full', STATUS_META[status].barClass)} aria-hidden="true" />
-              <span className="text-sm text-slate-600">{STATUS_META[status].label}</span>
-              <span className="text-sm font-semibold text-slate-900 tabular-nums">
+              <span className="text-sm text-ink-600">{STATUS_META[status].label}</span>
+              <span className="text-sm font-semibold text-ink-900 tabular-nums">
                 {metrics.byStatus[status]}
               </span>
             </li>
           ))}
         </ul>
 
-        <dl className="mt-5 grid gap-3 border-t border-slate-100 pt-5 sm:grid-cols-3">
+        <dl className="mt-5 grid gap-3 border-t border-ink-100 pt-5 sm:grid-cols-3">
           {rates.map((rate) => (
-            <div key={rate.label} className="rounded-lg bg-slate-50 px-4 py-3">
-              <dt className="text-xs font-medium text-slate-500">{rate.label}</dt>
-              <dd className="mt-1 text-xl font-semibold text-slate-900 tabular-nums">{rate.value}%</dd>
-              <dd className="text-xs text-slate-400">{rate.hint}</dd>
+            <div key={rate.label} className="rounded-lg bg-ink-50 px-4 py-3">
+              <dt className="text-xs font-medium text-ink-500">{rate.label}</dt>
+              <dd className="mt-1 text-xl font-semibold text-ink-900 tabular-nums">{rate.value}%</dd>
+              <dd className="text-xs text-ink-400">{rate.hint}</dd>
             </div>
           ))}
         </dl>

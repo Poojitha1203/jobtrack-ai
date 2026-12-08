@@ -67,7 +67,7 @@ export async function openRazorpayCheckout(options: CheckoutOptions): Promise<Ra
       name: 'JobTrack AI',
       description: options.description,
       prefill: options.prefill,
-      theme: { color: '#4f46e5' },
+      theme: { color: '#6d28d9' },
       handler: (response: RazorpaySuccess) => resolve(response),
       modal: { ondismiss: () => reject(new CheckoutClosedError()) },
     });
