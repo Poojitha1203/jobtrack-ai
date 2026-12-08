@@ -13,10 +13,10 @@ import {
   YAxis,
 } from 'recharts';
 import { ChartTooltip } from './ChartTooltip.tsx';
-import { AXIS_TICK, CHART_INK, ORDINAL_BLUE, SERIES } from '../../lib/chartTheme.ts';
+import { AXIS_TICK, CHART_INK, ORDINAL_VIOLET, SERIES } from '../../lib/chartTheme.ts';
 import type { AnalyticsReport } from '../../types/analytics.ts';
 
-const CURSOR = { fill: '#f1f5f9' };
+const CURSOR = { fill: '#f0eef7' };
 const percent = (v: number) => `${v}%`;
 
 export function ActivityChart({ data }: { data: AnalyticsReport['byMonth'] }) {
@@ -140,4 +140,4 @@ export function HorizontalBarChart<T extends object>({
   );
 }
 
-export const FUNNEL_COLORS = ORDINAL_BLUE;
+export const FUNNEL_COLORS = ORDINAL_VIOLET;

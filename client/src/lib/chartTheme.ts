@@ -1,13 +1,11 @@
-// Chart colours, validated for colour-blind separation and contrast against the white card surface.
-// (The app's status badge colours are NOT used for chart fills — as a set they fail those checks.)
 
 export const SERIES = {
-  primary: '#2a78d6',
-  secondary: '#eb6834',
+  primary: '#6d28d9',
+  secondary: '#e8590c',
 } as const;
 
-/** Ordinal light→dark blue for ordered stages (funnel). */
-export const ORDINAL_BLUE = ['#86b6ef', '#5598e7', '#2a78d6', '#1c5cab'] as const;
+/** Ordinal light→dark violet for ordered stages (funnel). */
+export const ORDINAL_VIOLET = ['#b197f5', '#8b5cf6', '#6d28d9', '#4c1d95'] as const;
 
 export const CHART_INK = {
   grid: '#e1e0d9',
