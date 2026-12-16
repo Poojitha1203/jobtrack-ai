@@ -9,7 +9,7 @@ export const onRemindersChanged = (callback: () => void) => {
   return () => window.removeEventListener(CHANGED_EVENT, callback);
 };
 
-const notifyChanged = <T>(result: T) => {
+export const notifyRemindersChanged = <T>(result: T) => {
   window.dispatchEvent(new Event(CHANGED_EVENT));
   return result;
 };
@@ -23,13 +23,13 @@ export function listReminders(query: ReminderQuery = {}) {
 }
 
 export const createReminder = (input: ReminderInput) =>
-  apiRequest<Reminder>('/reminders', { method: 'POST', body: JSON.stringify(input) }).then(notifyChanged);
+  apiRequest<Reminder>('/reminders', { method: 'POST', body: JSON.stringify(input) }).then(notifyRemindersChanged);
 
 export const updateReminder = (id: string, changes: Partial<ReminderInput & { isCompleted: boolean }>) =>
   apiRequest<Reminder>(`/reminders/${encodeURIComponent(id)}`, {
     method: 'PATCH',
     body: JSON.stringify(changes),
-  }).then(notifyChanged);
+  }).then(notifyRemindersChanged);
 
 export const deleteReminder = (id: string) =>
-  apiRequest<void>(`/reminders/${encodeURIComponent(id)}`, { method: 'DELETE' }).then(notifyChanged);
+  apiRequest<void>(`/reminders/${encodeURIComponent(id)}`, { method: 'DELETE' }).then(notifyRemindersChanged);
