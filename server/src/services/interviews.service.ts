@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ApplicationStatus } from '../constants/application.js';
 import type { InterviewResult, InterviewType } from '../constants/interview.js';
+import { addInterviewReminders, syncInterviewReminders } from './interviewReminders.service.js';
 import { HttpError } from '../utils/HttpError.js';
 import type { InterviewResponse } from '../types/api.js';
 import type {
@@ -117,14 +118,20 @@ export async function createInterview(
     .single<InterviewRow>();
   if (error?.code === FOREIGN_KEY_VIOLATION) throw unknownApplication();
   if (error) throw new Error(`Failed to create interview: ${error.message}`);
-  return toResponse(data);
+  const created = toResponse(data);
+  await addInterviewReminders(supabase, userId, created);
+  return created;
 }
 
 export async function updateInterview(
   supabase: SupabaseClient,
+  userId: string,
   id: string,
   input: UpdateInterviewInput,
 ): Promise<InterviewResponse> {
+  const affectsReminders = [input.scheduledAt, input.result, input.round, input.applicationId].some((v) => v !== undefined);
+  const before = affectsReminders ? await getInterview(supabase, id) : null;
+
   const { data, error } = await supabase
     .from('interviews')
     .update(toColumns(input))
@@ -134,7 +141,9 @@ export async function updateInterview(
   if (error?.code === NO_ROWS) throw new HttpError(404, 'Interview not found');
   if (error?.code === FOREIGN_KEY_VIOLATION) throw unknownApplication();
   if (error) throw new Error(`Failed to update interview: ${error.message}`);
-  return toResponse(data);
+  const updated = toResponse(data);
+  if (before) await syncInterviewReminders(supabase, userId, before, updated);
+  return updated;
 }
 
 export async function deleteInterview(supabase: SupabaseClient, id: string): Promise<void> {

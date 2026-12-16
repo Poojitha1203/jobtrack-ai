@@ -26,9 +26,9 @@ export const createInterview = async (req: Request, res: Response<InterviewRespo
 };
 
 export const updateInterview = async (req: Request, res: Response<InterviewResponse>) => {
-  const { supabase } = getAuth(req);
+  const { supabase, userId } = getAuth(req);
   const id = parseId(req.params.id, 'Interview');
-  res.json(await service.updateInterview(supabase, id, req.body as UpdateInterviewInput));
+  res.json(await service.updateInterview(supabase, userId, id, req.body as UpdateInterviewInput));
 };
 
 export const deleteInterview = async (req: Request, res: Response) => {
