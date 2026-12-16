@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Automatic interview reminders 1 day and 1 hour before, kept in sync when an interview is rescheduled, renamed or cancelled.
 - GitHub Actions CI: server type check and tests, client lint and build on every pull request and push to `dev` and `main`.
 - `npm run check`, `npm test` and `npm run typecheck` root scripts.
 
