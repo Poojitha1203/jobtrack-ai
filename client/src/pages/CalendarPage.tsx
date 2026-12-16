@@ -44,7 +44,10 @@ export function CalendarPage() {
     () => listReminders({ status: 'all', from: gridStart.toISOString(), to: gridEnd.toISOString(), order: 'asc', limit: 500 }),
     `calendar-reminders:${toDateOnly(gridStart)}`,
   );
-  const { openCreate, openEdit, openDelete, dialogs } = useInterviewDialogs(reload);
+  const { openCreate, openEdit, openDelete, dialogs } = useInterviewDialogs(() => {
+    reload();
+    reminders.reload();
+  });
   const reminderDialogs = useReminderDialogs(reminders.reload);
 
   const byDay = new Map<string, Interview[]>();

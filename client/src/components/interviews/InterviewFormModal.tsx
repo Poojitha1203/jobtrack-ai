@@ -166,6 +166,9 @@ function InterviewForm({ interview, defaults, onClose, onSaved }: Omit<Interview
               ))}
             </SelectField>
           </div>
+          <p className="text-xs text-ink-500 sm:col-span-2">
+            Reminders are added automatically 1 day and 1 hour before a pending interview.
+          </p>
           <TextField
             label="Meeting link"
             type="url"
