@@ -25,7 +25,7 @@ Try the [live demo](https://jobtrack-ai-poojitha.vercel.app) — screenshots wil
 - **Dashboard** — application stats, response and interview rates, monthly activity, upcoming interviews, weekly goal
 - **Applications** — create, edit and delete with search, filters, sorting, pagination, notes, salary range and job link
 - **Kanban board** — drag and drop across Wishlist → Applied → Assessment → Interview → Offer → Rejected, saved in one transaction
-- **Companies, interviews, calendar and reminders** — contacts and notes, interview rounds with prep notes and feedback, a monthly calendar, follow-up reminders
+- **Companies, interviews, calendar and reminders** — contacts and notes, interview rounds with prep notes and feedback, a monthly calendar, follow-up reminders, automatic reminders 1 day and 1 hour before each interview
 - **Resume manager** — PDF upload to private storage, in-browser text extraction, default resume, resumes linked to applications
 - **Job match analyzer** — rule-based match score with matching, missing and preferred skills *(approximate, not an AI prediction)*
 - **Skill gap analyzer** — learning priorities from all your saved job descriptions, with skill level and progress tracking
