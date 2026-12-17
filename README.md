@@ -25,7 +25,7 @@ Try the [live demo](https://jobtrack-ai-poojitha.vercel.app) — screenshots wil
 - **Dashboard** — application stats, response and interview rates, monthly activity, upcoming interviews, weekly goal
 - **Applications** — create, edit and delete with search, filters, sorting, pagination, notes, salary range and job link
 - **Kanban board** — drag and drop across Wishlist → Applied → Assessment → Interview → Offer → Rejected, saved in one transaction
-- **Companies, interviews, calendar and reminders** — contacts and notes, interview rounds with prep notes and feedback, a monthly calendar, follow-up reminders, automatic reminders 1 day and 1 hour before each interview
+- **Companies, interviews, calendar and reminders** — contacts and notes, interview rounds with prep notes and feedback, a monthly calendar, follow-up reminders, automatic reminders 1 day and 1 hour before each interview, optional email alerts when a reminder is due
 - **Resume manager** — PDF upload to private storage, in-browser text extraction, default resume, resumes linked to applications
 - **Job match analyzer** — rule-based match score with matching, missing and preferred skills *(approximate, not an AI prediction)*
 - **Skill gap analyzer** — learning priorities from all your saved job descriptions, with skill level and progress tracking
@@ -139,6 +139,7 @@ cp client/.env.example client/.env
    6. `20261127000000_seed_skills.sql` — catalog of 123 skills (with aliases) used by the job match analyzer
    7. `20261128000000_seed_interview_questions.sql` — 61 interview questions with suggested answers across 10 categories
    8. `20261129000000_admin_views.sql` — reporting views for the admin dashboard (server-only, not readable by users)
+   9. `20261217000000_email_reminders.sql` — email alert setting and sent-at tracking for reminders
 3. **Authentication → Sign In / Providers → Email**: for local development turn **Confirm email** off (see the email note below).
 4. **Authentication → URL Configuration**: set **Site URL** to `http://localhost:5173` and add `http://localhost:5173/**` under **Redirect URLs**.
 5. **Project Settings → API Keys**: copy the **Project URL** and the **publishable key** (`sb_publishable_…`) into both `client/.env` and `server/.env`.
@@ -260,13 +261,42 @@ See [SECURITY.md](SECURITY.md) for the full model and how to test it. In short:
 See [`client/.env.example`](client/.env.example) and [`server/.env.example`](server/.env.example).
 Real `.env` files are git-ignored and must never be committed. Only `VITE_`-prefixed variables reach the browser, so secrets (Supabase secret key, Razorpay secret) live only in `server/.env`.
 
+## Reminder emails (optional)
+
+Users who turn on **Settings → Notifications** get an email when a reminder is due. Every 5 minutes, Supabase calls `POST /api/jobs/reminder-emails` with a secret. The API emails reminders that fell due in the last 24 hours (at most 10 per run) and records each one as sent, so nothing is emailed twice.
+
+1. Create a free account at [resend.com](https://resend.com) and an **API key**. Until you verify a domain, Resend only delivers to your own account email.
+2. Generate a secret with `openssl rand -hex 32`. Add `CRON_SECRET`, `RESEND_API_KEY` and `SUPABASE_SECRET_KEY` to `server/.env` and to the API project in Vercel, then redeploy the API.
+3. In Supabase → **Integrations**, enable **Cron** and **pg_net**. Then run this in the SQL Editor, with your secret and API URL:
+
+```sql
+select vault.create_secret('<your CRON_SECRET>', 'reminder_cron_secret');
+
+select cron.schedule(
+  'send-reminder-emails',
+  '*/5 * * * *',
+  $$
+  select net.http_post(
+    url := 'https://<api-domain>/api/jobs/reminder-emails',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'reminder_cron_secret')
+    ),
+    body := '{}'::jsonb
+  );
+  $$
+);
+```
+
+To stop the emails: `select cron.unschedule('send-reminder-emails');`
+
 ## Deployment
 
 The app is deployed as **two Vercel projects from the same repository** (both free on the Hobby plan), plus the Supabase project.
 
 | Vercel project | Root Directory | Framework | Environment variables |
 | --- | --- | --- | --- |
-| API — [`jobtrack-ai-api`](https://jobtrack-ai-api.vercel.app/api/health) | `server` | Express (auto-detected) | `NODE_ENV=production`, `CLIENT_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` |
+| API — [`jobtrack-ai-api`](https://jobtrack-ai-api.vercel.app/api/health) | `server` | Express (auto-detected) | `NODE_ENV=production`, `CLIENT_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, optional `CRON_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM` |
 | Frontend — [`jobtrack-ai-poojitha`](https://jobtrack-ai-poojitha.vercel.app) | `client` | Vite | `VITE_API_URL`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` |
 
 1. Sign in to [vercel.com](https://vercel.com) with GitHub → **Add New → Project** → import this repository.

@@ -25,6 +25,7 @@ export interface Profile {
   headline: string | null;
   location: string | null;
   weeklyGoal: number;
+  emailReminders: boolean;
   role: UserRole;
   createdAt: string;
 }
@@ -37,5 +38,5 @@ export interface PaginatedResponse<T> {
 }
 
 export type UpdateProfileInput = Partial<
-  Pick<Profile, 'fullName' | 'headline' | 'location' | 'weeklyGoal'>
+  Pick<Profile, 'fullName' | 'headline' | 'location' | 'weeklyGoal' | 'emailReminders'>
 >;

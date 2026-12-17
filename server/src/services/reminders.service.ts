@@ -68,6 +68,8 @@ function toColumns(input: UpdateReminderInput) {
     if (column && value !== undefined) columns[column] = value;
   }
   if (input.isCompleted !== undefined) columns.completed_at = input.isCompleted ? new Date().toISOString() : null;
+  
+  if (input.remindAt !== undefined) columns.email_sent_at = null;
   return columns;
 }
 

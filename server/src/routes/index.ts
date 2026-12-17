@@ -12,8 +12,10 @@ import interviewPrepRoutes from './interviewPrep.routes.js';
 import analyticsRoutes from './analytics.routes.js';
 import billingRoutes from './billing.routes.js';
 import adminRoutes from './admin.routes.js';
+import jobRoutes from './jobs.routes.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { requireAdmin } from '../middleware/requireAdmin.js';
+import { requireCronSecret } from '../middleware/requireCronSecret.js';
 
 const router = Router();
 
@@ -31,5 +33,6 @@ router.use('/interview-prep', requireAuth, interviewPrepRoutes);
 router.use('/analytics', requireAuth, analyticsRoutes);
 router.use('/billing', requireAuth, billingRoutes);
 router.use('/admin', requireAuth, requireAdmin, adminRoutes);
+router.use('/jobs', requireCronSecret, jobRoutes);
 
 export default router;

@@ -32,6 +32,7 @@ export interface ProfileResponse {
   headline: string | null;
   location: string | null;
   weeklyGoal: number;
+  emailReminders: boolean;
   role: UserRole;
   createdAt: string;
 }
