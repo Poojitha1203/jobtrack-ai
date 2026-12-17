@@ -108,6 +108,43 @@ function ProfileForm({ profile }: { profile: Profile }) {
   );
 }
 
+function EmailRemindersForm({ profile }: { profile: Profile }) {
+  const { setProfile } = useAuth();
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const toggle = async (emailReminders: boolean) => {
+    setSaving(true);
+    setError(null);
+    try {
+      setProfile(await updateProfile({ emailReminders }));
+    } catch (saveError) {
+      setError(saveError instanceof Error ? saveError.message : 'Could not save the setting.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="space-y-3 p-5">
+      {error && <Alert tone="error">{error}</Alert>}
+      <label className="flex items-start gap-3 text-sm text-ink-700">
+        <input
+          type="checkbox"
+          checked={profile.emailReminders}
+          disabled={saving}
+          onChange={(e) => void toggle(e.target.checked)}
+          className="mt-0.5 size-4 rounded border-ink-300 text-brand-600 focus:ring-brand-600"
+        />
+        <span>
+          Email me when a reminder is due
+          <span className="block text-xs text-ink-500">Sent to {profile.email}, within about 5 minutes of the reminder time.</span>
+        </span>
+      </label>
+    </div>
+  );
+}
+
 function PasswordForm() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -204,6 +241,13 @@ export function SettingsPage() {
         {/* key resets the form if a different profile loads */}
         {profile && <ProfileForm key={profile.id} profile={profile} />}
       </Card>
+
+      {profile && (
+        <Card>
+          <CardHeader title="Notifications" description="Get reminders even when JobTrack AI is closed." />
+          <EmailRemindersForm profile={profile} />
+        </Card>
+      )}
 
       <Card>
         <CardHeader title="Password" description="Choose a new password for your account." />

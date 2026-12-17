@@ -21,6 +21,10 @@ const envSchema = z.object({
   // Razorpay TEST mode only — live keys (rzp_live_…) are rejected so no real payment can ever be taken.
   RAZORPAY_KEY_ID: z.string().regex(/^rzp_test_/, 'must be a TEST key (starts with rzp_test_)').optional(),
   RAZORPAY_KEY_SECRET: z.string().min(1).optional(),
+  // Reminder emails: the scheduler sends CRON_SECRET; Resend delivers the email.
+  CRON_SECRET: z.string().min(32, 'must be at least 32 characters').optional(),
+  RESEND_API_KEY: z.string().min(1).optional(),
+  EMAIL_FROM: z.string().default('JobTrack AI <onboarding@resend.dev>'),
 });
 
 // Treat empty values (e.g. `SUPABASE_SECRET_KEY=`) as "not set".
@@ -54,6 +58,9 @@ export const env = {
   supabaseSecretKey: values.SUPABASE_SECRET_KEY,
   razorpayKeyId: values.RAZORPAY_KEY_ID,
   razorpayKeySecret: values.RAZORPAY_KEY_SECRET,
+  cronSecret: values.CRON_SECRET,
+  resendApiKey: values.RESEND_API_KEY,
+  emailFrom: values.EMAIL_FROM,
 };
 
 /** Payments work only when the test keys and the Supabase secret key (to write billing rows) are set. */

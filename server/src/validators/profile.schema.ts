@@ -17,6 +17,7 @@ export const updateProfileSchema = z
     headline: optionalText(150),
     location: optionalText(100),
     weeklyGoal: z.number().int('Must be a whole number').min(1, 'Minimum is 1').max(100, 'Maximum is 100'),
+    emailReminders: z.boolean(),
   })
   .partial()
   .strict()

@@ -16,6 +16,8 @@ Object.assign(process.env, {
   SUPABASE_SECRET_KEY: '',
   RAZORPAY_KEY_ID: '',
   RAZORPAY_KEY_SECRET: '',
+  CRON_SECRET: 'test-cron-secret-0123456789abcdef0123',
+  RESEND_API_KEY: '',
 });
 
 const ALLOWED_ORIGIN = 'http://localhost:5173';
@@ -167,6 +169,21 @@ describe('HTTP hardening', () => {
     const res = await call('/does-not-exist');
     assert.equal(res.status, 404);
     assert.ok(((await res.json()) as { error: { message: string } }).error.message);
+  });
+
+  it('rejects the reminder email job without the right secret', async () => {
+    for (const headers of [{}, { Authorization: 'Bearer wrong-secret' }, { Authorization: 'Bearer ' }]) {
+      const res = await call('/jobs/reminder-emails', { method: 'POST', headers });
+      assert.equal(res.status, 401);
+    }
+  });
+
+  it('accepts the right job secret but refuses to run without email configured', async () => {
+    const res = await call('/jobs/reminder-emails', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer test-cron-secret-0123456789abcdef0123' },
+    });
+    assert.equal(res.status, 503);
   });
 
   it('reports rate-limit headers', async () => {

@@ -12,11 +12,12 @@ interface ProfileRow {
   headline: string | null;
   location: string | null;
   weekly_goal: number;
+  email_reminders: boolean;
   role: UserRole;
   created_at: string;
 }
 
-const PROFILE_COLUMNS = 'id, email, full_name, headline, location, weekly_goal, role, created_at';
+const PROFILE_COLUMNS = 'id, email, full_name, headline, location, weekly_goal, email_reminders, role, created_at';
 
 const toProfileResponse = (row: ProfileRow): ProfileResponse => ({
   id: row.id,
@@ -25,6 +26,7 @@ const toProfileResponse = (row: ProfileRow): ProfileResponse => ({
   headline: row.headline,
   location: row.location,
   weeklyGoal: row.weekly_goal,
+  emailReminders: row.email_reminders,
   role: row.role,
   createdAt: row.created_at,
 });
@@ -58,6 +60,7 @@ export const updateProfile = async (req: Request, res: Response<ProfileResponse>
   if (input.headline !== undefined) updates.headline = input.headline;
   if (input.location !== undefined) updates.location = input.location;
   if (input.weeklyGoal !== undefined) updates.weekly_goal = input.weeklyGoal;
+  if (input.emailReminders !== undefined) updates.email_reminders = input.emailReminders;
 
   const { data, error } = await supabase
     .from('profiles')
